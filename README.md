@@ -11,6 +11,12 @@ each person sets their own currency, budget groups and amounts, and everything s
   not carried forward.
 - **Optimize budget**: keeps daily needs for the days left, tops monthly needs up to their amount,
   gives what is left to groups that can wait, and borrows from next month only what needs can't get.
+- **Months**: a chart and a table of each month against its budget. Tap a month on the chart to see
+  what was spent, how far over or under the budget it went and why the budget was what it was, group
+  by group. Tap a number in the table to see that group in that month: its budget, the categories and
+  the records behind it.
+- **English or Egyptian Arabic**: the button in the header switches the language (Arabic reads right
+  to left). The choice is kept on the device, not in backups; group and category names are the user's own.
 - **Backups**: one JSON file holds every record, every month's budget and the settings, plus a
   readable per-month summary. In the Android app a copy is saved after every change in
   `Documents/MonthlyBudget/` (`budget-auto.json` plus one `budget-YYYY-MM.json` per month); it

@@ -36,6 +36,8 @@ button:disabled{opacity:.5;cursor:default}
 header.top{padding:18px 16px 6px;max-width:860px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 header.top h1{font-size:24px;font-weight:700}
 header.top span{color:var(--mu);font-size:14px}
+.hdr{display:flex;align-items:baseline;gap:6px;flex:none}
+.hdr .link{min-height:36px;font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .card > h2{margin-bottom:6px}
 .note{color:var(--mu);font-size:14px;margin-bottom:12px}
@@ -46,16 +48,16 @@ header.top span{color:var(--mu);font-size:14px}
 .kpi small{display:block;color:var(--mu);font-size:13px}
 .kpi b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi span{color:var(--mu);font-size:13px}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bad{color:var(--bad)}.good{color:var(--good)}.warn{color:var(--warn)}.mu{color:var(--mu)}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
 label.f > input,label.f > select,label.f > textarea{color:var(--ink)}
 .scroll{overflow-x:auto;position:relative}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px}
+th{text-align:start;font-size:12px;color:var(--mu);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px}
 td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-th.num,td.num{text-align:right}
-.alloc input{width:96px;max-width:120px;text-align:right;min-height:40px;padding:6px 9px}
+th.num,td.num{text-align:end}
+.alloc input{width:96px;max-width:120px;text-align:end;min-height:40px;padding:6px 9px}
 .gbar{margin:10px 0}
 .gbar .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px}
 .gbar .lab span:last-child{color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -77,17 +79,38 @@ th.num,td.num{text-align:right}
 .list .a{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .list .a.in{color:var(--good)}
 .empty{color:var(--mu);padding:14px 4px}
-.chart{position:relative}
-.chart svg{display:block;width:100%;overflow:visible}
+.chart{position:relative;direction:ltr;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.chart svg{display:block;overflow:visible}
+.chart .col{cursor:pointer;outline:none}
+.chart .col .hit{fill:transparent}
+.chart .col:hover .hit{fill:var(--card2)}
+.chart .col.sel .hit{fill:var(--card2);stroke:var(--acc);stroke-width:1.5}
+.chart .col:focus-visible .hit{stroke:var(--acc);stroke-width:2.5}
+.chart text.sel{fill:var(--ink);font-weight:700}
+.mdet{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.bigline{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
+.subline{color:var(--mu);font-size:14px;margin-top:4px}
+.bigline + p{font-variant-numeric:tabular-nums}
+.mdet .track,#cellB .track{height:12px;margin:10px 0}
+.gbar.tap{cursor:pointer;border-radius:8px;padding:6px;margin:4px -6px}
+.gbar.tap:hover{background:var(--card2)}
+.gbar.tap .lab span:first-child{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+#mTable td[data-m]{cursor:pointer}
+#mTable td[data-m]:hover{background:var(--card2)}
+#mTable tr.sel td{background:var(--card2)}
+#mTable tr.sel td:first-child{font-weight:700}
+.cats-t{margin:4px 0 6px}
+.cats-t td{padding:6px 4px}
+#cellB h3{margin:14px 0 2px}
 .chart text{font-size:11px;fill:var(--mu);font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin:4px 0 8px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
 .legend i.dash{width:16px;height:0;border-top:2px dashed var(--mu);border-radius:0}
 .welcome{border-color:var(--acc)}
 .nag{border-left:4px solid var(--warn)}
 .groups-ed td{padding:6px 4px}
 .groups-ed input,.groups-ed select{min-height:40px;padding:6px 8px}
-.groups-ed .amt{width:100px;text-align:right}
+.groups-ed .amt{width:100px;text-align:end}
 .groups-ed .cats input{min-width:220px}
 .groups-ed select{min-width:150px}
 @media (max-width:699px){
@@ -99,23 +122,25 @@ th.num,td.num{text-align:right}
  .groups-ed td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
  .groups-ed input,.groups-ed select,.groups-ed .amt,.groups-ed .cats input{width:100%;min-width:0;min-height:44px}
  .groups-ed .cats{grid-column:1/-1;order:1}
- .groups-ed .rm{align-self:end;text-align:right}
+ .groups-ed .rm{align-self:end;text-align:end}
  .groups-ed .rm button{min-height:44px}
 }
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:5}
 nav.tabs button{flex:1;flex-direction:column;gap:0;background:none;border:0;min-height:54px;padding:4px 2px;font-size:12px;font-weight:600;color:var(--mu);border-radius:10px}
 nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current="page"]{color:var(--acc)}
-#fab{position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;border-radius:28px;min-height:56px;padding:0 22px;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:16px}
-dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+#fab{position:fixed;inset-inline-end:18px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;border-radius:28px;min-height:56px;padding:0 22px;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:16px}
+dialog{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog form{padding:18px;display:grid;gap:12px}
 dialog .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-dialog .acts .grow{margin-right:auto}
+dialog .acts .grow{margin-inline-end:auto}
 .left{font-size:14px;font-variant-numeric:tabular-nums}
 .left.bad{color:var(--bad)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);font-size:15px;pointer-events:none}
 #toast button{pointer-events:auto;min-height:34px;background:transparent;color:var(--bg);border-color:var(--bg)}
+/* Amounts read left to right in Arabic too, so a minus sign stays in front of the number. */
+.kpi b,.list .a,td.num{unicode-bidi:plaintext}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:900px){body{padding-bottom:24px}nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);justify-content:center;gap:8px}nav.tabs button{flex:0 0 120px;flex-direction:row;gap:8px;font-size:14px}#fab{bottom:24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -123,41 +148,41 @@ dialog .acts .grow{margin-right:auto}
 </head>
 <body>
 
-<nav class="tabs" aria-label="Sections">
- <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
- <button data-tab="budget"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg>Budget</button>
- <button data-tab="records"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Records</button>
- <button data-tab="months"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Months</button>
- <button data-tab="more"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Backup</button>
+<nav class="tabs" data-ta="sections" aria-label="Sections">
+ <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tabHome"></span></button>
+ <button data-tab="budget"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg><span data-t="tabBudget"></span></button>
+ <button data-tab="records"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span data-t="tabRecords"></span></button>
+ <button data-tab="months"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="tabMonths"></span></button>
+ <button data-tab="more"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="tabMore"></span></button>
 </nav>
 
-<header class="top"><h1 id="title">Monthly Budget</h1><span id="hdrMonth"></span></header>
+<header class="top"><h1 id="title" dir="auto"></h1><div class="hdr"><span id="hdrMonth"></span><button type="button" class="link" id="lang"></button></div></header>
 
 <main class="wrap">
 
 <!-- ================= HOME ================= -->
 <section id="t-home">
  <div class="card welcome" id="welcome" hidden>
-  <h2>Welcome</h2>
-  <p class="note">Start with an empty budget, or open a backup file someone sent you or that you saved before. Everything stays on this device; nothing is uploaded.</p>
+  <h2 data-t="welcome"></h2>
+  <p class="note" data-t="welcomeNote"></p>
   <div class="row">
-   <button class="pri" id="wSetup">Set up my budget</button>
-   <button id="wOpen">Open a backup file</button>
+   <button class="pri" id="wSetup" data-t="setUp"></button>
+   <button id="wOpen" data-t="openBackup"></button>
   </div>
  </div>
- <div class="card nag" id="nag" hidden><p id="nagT"></p><div class="row" style="margin-top:10px"><button class="pri" id="nagB">Save a backup now</button></div></div>
+ <div class="card nag" id="nag" hidden><p id="nagT"></p><div class="row" style="margin-top:10px"><button class="pri" id="nagB" data-t="saveBackup"></button></div></div>
  <div class="kpis">
-  <div class="kpi"><small>Money to live on</small><b id="kBal">0</b><span id="kBalSub"></span></div>
-  <div class="kpi"><small id="kLeftL">Left this month</small><b id="kLeft">0</b><span id="kLeftSub"></span></div>
-  <div class="kpi"><small>Owed back to you</small><b id="kOwed">0</b><span>Loans not paid back yet</span></div>
+  <div class="kpi"><small data-t="kBal"></small><b id="kBal">0</b><span id="kBalSub"></span></div>
+  <div class="kpi"><small data-t="kLeft"></small><b id="kLeft">0</b><span id="kLeftSub"></span></div>
+  <div class="kpi"><small data-t="kOwed"></small><b id="kOwed">0</b><span data-t="kOwedSub"></span></div>
  </div>
  <div class="card">
-  <h2 id="hMonthT">This month</h2>
+  <h2 id="hMonthT"></h2>
   <p class="note" id="hMonthN"></p>
   <div id="hBars"></div>
  </div>
  <div class="card">
-  <div class="row" style="justify-content:space-between"><h2>Latest records</h2><button class="link" data-go="records">See all</button></div>
+  <div class="row" style="justify-content:space-between"><h2 data-t="latest"></h2><button class="link" data-go="records" data-t="seeAll"></button></div>
   <ul class="list" id="hRecent"></ul>
  </div>
 </section>
@@ -165,25 +190,25 @@ dialog .acts .grow{margin-right:auto}
 <!-- ================= BUDGET ================= -->
 <section id="t-budget" hidden>
  <div class="card">
-  <h2>Your budget for the month</h2>
-  <p class="note">Every month starts from your usual budget. If you spend more than a month's budget, the extra comes off the next month, split across the groups the usual way. Lower one group to raise another; the difference shows under the table. When everything is used up, raising a group borrows from next month.</p>
-  <label class="f" style="max-width:260px;margin-bottom:12px">Month<select id="bMonth"></select></label>
+  <h2 data-t="bTitle"></h2>
+  <p class="note" data-t="bNote"></p>
+  <label class="f" style="max-width:260px;margin-bottom:12px"><span data-t="month"></span><select id="bMonth"></select></label>
   <p id="bSum" style="margin-bottom:12px"></p>
   <form id="allocForm" novalidate>
    <div class="scroll"><table class="alloc">
-    <thead><tr><th>Group</th><th class="num">Budget</th><th class="num">Spent</th><th class="num">Left</th></tr></thead>
+    <thead><tr><th data-t="thGroup"></th><th class="num" data-t="thBudget"></th><th class="num" data-t="thSpent"></th><th class="num" data-t="thLeft"></th></tr></thead>
     <tbody id="bRows"></tbody>
    </table></div>
    <p class="pool" id="bPool" aria-live="polite"></p>
    <p class="opt" id="bOpt" aria-live="polite" hidden></p>
    <div class="row">
-    <button type="button" id="bOptimize">Optimize budget</button>
-    <button type="submit" class="pri">Save budget</button>
-    <button type="button" id="bReset">Back to the usual split</button>
-    <span class="warn" id="bUnsaved" hidden>Changes not saved yet.</span>
+    <button type="button" id="bOptimize" data-t="optimize"></button>
+    <button type="submit" class="pri" data-t="saveBudget"></button>
+    <button type="button" id="bReset" data-t="resetSplit"></button>
+    <span class="warn" id="bUnsaved" hidden data-t="unsaved"></span>
    </div>
   </form>
-  <h3 style="margin:18px 0 4px">Spent against each group</h3>
+  <h3 style="margin:18px 0 4px" data-t="bBarsT"></h3>
   <div id="bBars"></div>
  </div>
 </section>
@@ -191,15 +216,15 @@ dialog .acts .grow{margin-right:auto}
 <!-- ================= RECORDS ================= -->
 <section id="t-records" hidden>
  <div class="card">
-  <h2>All records by month</h2>
-  <p class="note">Tap a record to change or delete it.</p>
+  <h2 data-t="rTitle"></h2>
+  <p class="note" data-t="rNote"></p>
   <div class="grid" style="margin-bottom:12px">
-   <label class="f">Month<select id="rMonth"></select></label>
-   <label class="f">Show<select id="rKind">
-    <option value="all">Everything</option><option value="spent">Spending only</option>
-    <option value="in">Money received</option><option value="loans">Loans and moves</option>
+   <label class="f"><span data-t="month"></span><select id="rMonth"></select></label>
+   <label class="f"><span data-t="show"></span><select id="rKind">
+    <option value="all" data-t="showAll"></option><option value="spent" data-t="showSpent"></option>
+    <option value="in" data-t="showIn"></option><option value="loans" data-t="showLoans"></option>
    </select></label>
-   <label class="f">Search<input id="rQ" type="search" dir="auto" placeholder="Words in the note or category"></label>
+   <label class="f"><span data-t="search"></span><input id="rQ" type="search" dir="auto" data-tp="searchPh"></label>
   </div>
   <p id="rSum" style="margin-bottom:6px"></p>
   <ul class="list" id="rList"></ul>
@@ -209,13 +234,15 @@ dialog .acts .grow{margin-right:auto}
 <!-- ================= MONTHS ================= -->
 <section id="t-months" hidden>
  <div class="card">
-  <h2>Spending by month</h2>
-  <div class="legend"><span><i style="background:var(--bar)"></i>Spent</span><span><i class="dash"></i>That month's budget</span></div>
+  <h2 data-t="mTitle"></h2>
+  <p class="note" data-t="mHint"></p>
+  <div class="legend"><span><i style="background:var(--bar)"></i><span data-t="lgSpent"></span></span><span><i class="dash"></i><span data-t="lgBudget"></span></span></div>
   <div class="chart" id="mChart"></div>
+  <div id="mDetail" class="mdet" aria-live="polite"></div>
  </div>
  <div class="card">
-  <h2>Each month against the budget</h2>
-  <p class="note">Spending in each group. ▲ marks a group or month over its budget. Months before your budget started are compared with the usual split.</p>
+  <h2 data-t="mtTitle"></h2>
+  <p class="note" data-t="mtNote"></p>
   <div class="scroll"><table id="mTable"><thead></thead><tbody></tbody></table></div>
  </div>
 </section>
@@ -223,85 +250,93 @@ dialog .acts .grow{margin-right:auto}
 <!-- ================= BACKUP & SETTINGS ================= -->
 <section id="t-more" hidden>
  <div class="card">
-  <h2>Backup</h2>
+  <h2 data-t="bkTitle"></h2>
   <p class="note" id="bkInfo"></p>
   <div class="row">
-   <button class="pri" id="bkSave">Save a backup now</button>
-   <button id="bkOpen">Open a backup file</button>
-   <button id="bkCsv">Export records (CSV)</button>
-   <button id="bkAuto" hidden>Auto-save to a file on this computer</button>
+   <button class="pri" id="bkSave" data-t="saveBackup"></button>
+   <button id="bkOpen" data-t="openBackup"></button>
+   <button id="bkCsv" data-t="exportCsv"></button>
+   <button id="bkAuto" hidden></button>
   </div>
   <input type="file" id="bkFile" accept=".json,application/json" hidden>
-  <p class="note" style="margin:12px 0 0">A backup file holds every record, every month's budget and your settings. Send it to yourself to keep it safe, give it to someone to start from your groups, or share it when you want advice on your budget. Opening a backup replaces what is on this device.</p>
+  <p class="note" style="margin:12px 0 0" data-t="bkNote"></p>
  </div>
 
  <div class="card">
-  <h2>Settings</h2>
+  <h2 data-t="setTitle"></h2>
   <form id="setForm" novalidate>
    <div class="grid">
-    <label class="f">Budget name<input name="name" maxlength="40" dir="auto" placeholder="Monthly Budget"></label>
-    <label class="f">Currency<input name="currency" maxlength="8" placeholder="EGP"></label>
-    <label class="f">Budget starts in<input name="start" type="month" required></label>
-    <label class="f">Money you had before your first record<input name="opening" inputmode="decimal" placeholder="0"></label>
+    <label class="f"><span data-t="sName"></span><input name="name" maxlength="40" dir="auto" data-tp="appTitle"></label>
+    <label class="f"><span data-t="sCur"></span><input name="currency" maxlength="8" placeholder="EGP"></label>
+    <label class="f"><span data-t="sStart"></span><input name="start" type="month" required></label>
+    <label class="f"><span data-t="sOpening"></span><input name="opening" inputmode="decimal" placeholder="0"></label>
    </div>
-   <h3 style="margin:16px 0 4px">Budget groups</h3>
-   <p class="note">Each group has a usual monthly amount and the categories that count against it. "Optimize budget" keeps daily needs for the days left, tops monthly needs up to their amount, and gives what is left to groups that can wait. Your usual monthly budget is the total.</p>
+   <h3 style="margin:16px 0 4px" data-t="gTitle"></h3>
+   <p class="note" data-t="gNote"></p>
    <div class="scroll"><table class="groups-ed">
-    <thead><tr><th>Group</th><th class="num">Monthly</th><th>Kind</th><th>Categories (comma between them)</th><th><span class="sr">Remove</span></th></tr></thead>
+    <thead><tr><th data-t="thGroup"></th><th class="num" data-t="thMonthly"></th><th data-t="thKind"></th><th data-t="thCats"></th><th><span class="sr" data-t="remove"></span></th></tr></thead>
     <tbody id="gRows"></tbody>
    </table></div>
    <p id="gTotal" style="margin:10px 0"></p>
    <div class="row">
-    <button type="button" id="gAdd">Add a group</button>
-    <button type="submit" class="pri">Save settings</button>
+    <button type="button" id="gAdd" data-t="addGroup"></button>
+    <button type="submit" class="pri" data-t="saveSettings"></button>
    </div>
   </form>
  </div>
 
  <div class="card">
-  <h2>Correct my balance</h2>
-  <p class="note">If the app's "Money to live on" doesn't match what you really have, type the real amount. The difference is added as a correction record dated today; it doesn't count as spending.</p>
+  <h2 data-t="fixTitle"></h2>
+  <p class="note" data-t="fixNote"></p>
   <form id="fixForm" class="row" novalidate>
-   <input name="real" inputmode="decimal" placeholder="What you really have" style="max-width:240px">
-   <button type="submit">Correct it</button>
+   <input name="real" inputmode="decimal" data-tp="fixPh" style="max-width:240px">
+   <button type="submit" data-t="fixBtn"></button>
   </form>
  </div>
 
  <div class="card">
-  <h2>Erase everything</h2>
-  <p class="note">Removes every record, budget and setting from this device. Save a backup first if you may want them back.</p>
-  <button class="danger" id="erase">Erase everything</button>
+  <h2 data-t="eraseTitle"></h2>
+  <p class="note" data-t="eraseNote"></p>
+  <button class="danger" id="erase" data-t="eraseTitle"></button>
  </div>
 </section>
 </main>
 
-<button class="pri" id="fab" aria-label="Add a record">+ Add</button>
+<button class="pri" id="fab" data-t="fab" data-ta="addRec"></button>
 
 <dialog id="recDlg" aria-labelledby="recT">
  <form id="recForm" method="dialog" novalidate>
-  <h2 id="recT">Add a record</h2>
-  <label class="f">Type<select name="kind">
-   <option value="spent">Spent</option>
-   <option value="income">Money received</option>
-   <option value="lent">Lent to someone</option>
-   <option value="repaid">Loan paid back to me</option>
-   <option value="moved">Moved out (not spending)</option>
-   <option value="adjust_in">Balance correction (+)</option>
-   <option value="adjust_out">Balance correction (−)</option>
+  <h2 id="recT"></h2>
+  <label class="f"><span data-t="type"></span><select name="kind">
+   <option value="spent" data-t="o_spent"></option>
+   <option value="income" data-t="o_income"></option>
+   <option value="lent" data-t="o_lent"></option>
+   <option value="repaid" data-t="o_repaid"></option>
+   <option value="moved" data-t="o_moved"></option>
+   <option value="adjust_in" data-t="o_adjust_in"></option>
+   <option value="adjust_out" data-t="o_adjust_out"></option>
   </select></label>
   <div class="grid">
-   <label class="f">Amount<input name="amount" inputmode="decimal" placeholder="0" autocomplete="off"></label>
-   <label class="f">Date<input name="date" type="date" required></label>
+   <label class="f"><span data-t="amount"></span><input name="amount" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+   <label class="f"><span data-t="date"></span><input name="date" type="date" required></label>
   </div>
-  <label class="f" id="catWrap">Category<select name="category"></select></label>
-  <label class="f">Note<input name="note" maxlength="200" dir="auto" placeholder="What was it?"></label>
+  <label class="f" id="catWrap"><span data-t="category"></span><select name="category"></select></label>
+  <label class="f"><span data-t="note"></span><input name="note" maxlength="200" dir="auto" data-tp="notePh"></label>
   <p class="left" id="recLeft" aria-live="polite"></p>
-  <p class="bad" id="recErr" hidden>Enter an amount above 0 and a date.</p>
+  <p class="bad" id="recErr" hidden data-t="recErr"></p>
   <div class="acts">
-   <button type="button" class="danger grow" id="recDel" hidden>Delete</button>
-   <button type="button" id="recCancel">Cancel</button>
-   <button type="submit" class="pri" id="recSave">Save</button>
+   <button type="button" class="danger grow" id="recDel" hidden data-t="delete"></button>
+   <button type="button" id="recCancel" data-t="cancel"></button>
+   <button type="submit" class="pri" id="recSave"></button>
   </div>
+ </form>
+</dialog>
+
+<dialog id="cellDlg" aria-labelledby="cellT">
+ <form method="dialog">
+  <div><h2 id="cellT" dir="auto"></h2><p class="mu" id="cellM"></p></div>
+  <div id="cellB"></div>
+  <div class="acts"><button type="button" id="cellRecs" class="grow" data-t="seeRecs"></button><button value="close" class="pri" data-t="close"></button></div>
  </form>
 </dialog>
 
@@ -309,7 +344,7 @@ dialog .acts .grow{margin-right:auto}
  <form method="dialog">
   <h2 id="askT"></h2>
   <p id="askP" class="mu"></p>
-  <div class="acts"><button value="no" id="askNo">Cancel</button><button value="yes" class="pri" id="askYes">OK</button></div>
+  <div class="acts"><button value="no" id="askNo" data-t="cancel"></button><button value="yes" class="pri" id="askYes"></button></div>
  </form>
 </dialog>
 
@@ -333,12 +368,222 @@ const money = (v) => fmt(v) + ' ' + (S.settings.currency || '');
 const today = () => new Date().toLocaleDateString('en-CA');
 const thisMonth = () => today().slice(0, 7);
 const nextMonth = (m) => { const [y, mo] = m.split('-').map(Number); return new Date(Date.UTC(y, mo, 1)).toISOString().slice(0, 7); };
-const monthLong = (m) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const monthShort = (m) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
-const dayShort = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const monthLong = (m) => new Date(m + '-01T00:00:00Z').toLocaleDateString(loc(), { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthShort = (m) => new Date(m + '-01T00:00:00Z').toLocaleDateString(loc(), { month: 'short', timeZone: 'UTC' });
+const dayShort = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString(loc(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const floor10 = (v) => Math.floor(v / 10) * 10;
 const ceil10 = (v) => Math.ceil(v / 10) * 10;
 const sum = (a) => a.reduce((s, r) => s + Number(r.amount), 0);
+
+/* ---------------- language: English or Egyptian Arabic ---------------- */
+// The choice belongs to this device, so it is kept apart from the budget data and the backups.
+const LKEY = 'monthly-budget-lang';
+let L = (() => { try { const v = localStorage.getItem(LKEY); if (v === 'en' || v === 'ar') return v; } catch (e) {} return /^ar/i.test(navigator.language || '') ? 'ar' : 'en'; })();
+// Dates in Arabic keep the digits 0-9, like the amounts.
+const loc = () => (L === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB');
+const T = {
+ en: {
+  appTitle: 'Monthly Budget', sections: 'Sections', langBtn: 'عربي', langA: 'التطبيق بالعربي',
+  tabHome: 'Home', tabBudget: 'Budget', tabRecords: 'Records', tabMonths: 'Months', tabMore: 'Backup',
+  welcome: 'Welcome', welcomeNote: 'Start with an empty budget, or open a backup file someone sent you or that you saved before. Everything stays on this device; nothing is uploaded.',
+  setUp: 'Set up my budget', openBackup: 'Open a backup file', saveBackup: 'Save a backup now',
+  kBal: 'Money to live on', kLeft: 'Left this month', kOwed: 'Owed back to you', kOwedSub: 'Loans not paid back yet',
+  latest: 'Latest records', seeAll: 'See all',
+  monthsAt: (n) => `about ${n} months at your budget`, kLeftSub: (b, s) => `of ${b} · ${s} spent`,
+  hCarry: (b, u, c) => `This month’s budget is ${b}: the usual ${u} minus ${c} overspent before.`, hMonth: (b) => `This month’s budget is ${b}.`,
+  tapGroup: 'Tap a group for details.', hStart: (m) => `Your budget starts in ${m}. Change it in Backup → Settings.`,
+  hEmpty: 'Nothing yet. Tap + Add to record your first expense.',
+  barLab: (s, l, over, d) => `${s} of ${l} · ${over ? 'over by ' + d : d + ' left'}`, barAria: (n, s, l) => `${n}: ${s} spent of ${l}`,
+  bTitle: 'Your budget for the month', bNote: 'Every month starts from your usual budget. If you spend more than a month\'s budget, the extra comes off the next month, split across the groups the usual way. Lower one group to raise another; the difference shows under the table. When everything is used up, raising a group borrows from next month.',
+  month: 'Month', thGroup: 'Group', thBudget: 'Budget', thSpent: 'Spent', thLeft: 'Left',
+  optimize: 'Optimize budget', saveBudget: 'Save budget', resetSplit: 'Back to the usual split', unsaved: 'Changes not saved yet.', bBarsT: 'Spent against each group',
+  yourSplit: ' · your split', budgetOf: (g) => `${g} budget`,
+  bSum1: (m, b) => `${m}: ${b} to spend`, bSumCarry: (u, c) => ` — the usual ${u} minus ${c} overspent before.`, bSumUsual: (u) => ` — the usual ${u}.`,
+  bSumSpent: (s) => ` Spent: ${s}, `, bSumLeft: (x) => `${x} left.`, bSumOver: (x, m) => `over by ${x}, which comes off ${m}.`,
+  poolFree: (x) => `Not given to any group yet: ${x}. Add it to a group, or leave it unspent.`,
+  poolZero: 'All of this month’s budget is given to groups. To raise one group, lower another.',
+  poolBorrow: (x, m, b) => `You’re borrowing ${x} from ${m}. It comes off next month only if this month’s spending goes above ${b}.`,
+  budgetNums: 'Budgets must be numbers, 0 or more.', budgetSaved: (m) => `Budget for ${m} saved.`, budgetReset: (m) => `${m} is back to the usual split.`,
+  comma: ', ',
+  optText: (o) => {
+   let x;
+   if (o.left === 0) x = `${o.month} is over, so each group gets what it spent. `;
+   else {
+    const parts = [];
+    if (o.daily) parts.push(`${o.daily.names} keep${o.daily.n === 1 ? 's' : ''} ${o.daily.amt} for the ${o.left} day${o.left === 1 ? '' : 's'} left`);
+    if (o.monthly) parts.push(`${o.monthly.names} ${o.monthly.n === 1 ? 'is' : 'are'} topped up to the usual amount (${o.monthly.amt} more)`);
+    if (o.flex) parts.push(o.cut ? `${o.flex.names} get only what is left` : `${o.flex.names} keep their usual amount`);
+    x = parts.join('; ') + '. ';
+   }
+   x += o.borrow ? `That means borrowing ${o.borrow} from ${o.next}, the least that still covers your needs. ` : 'Nothing is borrowed from next month. ';
+   return x + 'Check the numbers, then tap Save budget to keep them.';
+  },
+  rTitle: 'All records by month', rNote: 'Tap a record to change or delete it.', show: 'Show',
+  showAll: 'Everything', showSpent: 'Spending only', showIn: 'Money received', showLoans: 'Loans and moves',
+  search: 'Search', searchPh: 'Words in the note or category', allMonths: 'All months',
+  rHead: (m, n) => `${m}: ${n} record${n === 1 ? '' : 's'}`, rSpent: (x) => `spent ${x}`, rGot: (x) => `received ${x}`, rLent: (x) => `lent ${x}`,
+  rBack: (x) => `paid back to you ${x}`, rShowing: (n) => ` · showing ${n}`, noRecs: 'No records here.', newest: (n) => `Showing the newest ${n}. Pick a month to see the rest.`,
+  mTitle: 'Spending by month', mHint: 'Tap a month to see what you spent and how it compares with that month’s budget.',
+  lgSpent: 'Spent', lgBudget: 'That month\'s budget', mtTitle: 'Each month against the budget',
+  mtNote: 'Spending in each group. ▲ marks a group or month over its budget. Months before your budget started are compared with the usual split. Tap a number for its details.',
+  chartAria: 'Spending for each month, with each month’s budget marked by a dashed line. Pick a month to see its details.',
+  noSpend: 'No spending recorded yet.', tip: (m, s, b) => `${m}: spent ${s} of ${b}`, thMonth: 'Month', thTotal: 'Total',
+  soFar: 'so far', mdSpent: (s, b) => `Spent ${s} of ${b}`, overBy: (x) => `Over the budget by ${x}`, leftIn: (x) => `${x} left in the budget`,
+  pctUsed: (n) => `${n}% of the budget used`,
+  mdBefore: 'This month is before your budget started, so it is compared with your usual budget.',
+  mdCarry: (u, c) => `Its budget was the usual ${u} minus ${c} overspent before.`, mdOff: (x, m) => `The extra ${x} comes off ${m}.`,
+  vsMore: (x, m) => `${x} more than ${m}.`, vsLess: (x, m) => `${x} less than ${m}.`, mdGot: (x) => `Received ${x}`, mdLent: (x) => `Lent ${x}`,
+  mdGroups: 'By group (tap one for details)', seeRecs: 'See this month’s records', close: 'Close',
+  cBefore: (u) => `Before your budget started, so it is compared with the usual amount (${u}).`,
+  cOwn: (u) => `You set this month’s split yourself. The usual amount is ${u}.`,
+  cLower: (u) => `The usual amount is ${u}; it was lowered because earlier months went over the budget.`,
+  cUsual: 'This is the group’s usual amount.', cPrev: (m, s, b) => `${m}: spent ${s} of ${b}.`,
+  cCats: 'By category', cRecs: (n) => `Records (${n})`, cNone: 'Nothing spent in this group this month.', cMore: (n) => `and ${n} more`, noCat: '(no category)',
+  bkTitle: 'Backup', exportCsv: 'Export records (CSV)', autoStart: 'Auto-save to a file on this computer', autoCarry: (n) => 'Carry on auto-saving to ' + n,
+  bkNote: 'A backup file holds every record, every month\'s budget and your settings. Send it to yourself to keep it safe, give it to someone to start from your groups, or share it when you want advice on your budget. Opening a backup replaces what is on this device.',
+  infoNative: (dir, name, m) => `Saved automatically on this phone after every change: Files → Documents → ${dir}. "${name}" always has everything, and there is one file for each month (budget-${m}.json for this month). If you reinstall the app, open one of them with "Open a backup file".`,
+  infoNativeBad: 'Automatic copies on this phone aren’t working right now. Save a backup by hand to be safe.',
+  infoFile: (n) => `Every change is saved automatically to the file "${n}" on this computer.`,
+  infoLast: (a, n) => `Last backup ${a}${n ? ` (${n})` : ''}. In a browser the app can’t back up by itself, so save one now and then.`,
+  infoNone: 'No backup yet. In a browser your data lives only in this browser, so save a backup now and then.',
+  nagLast: (a) => `Your last backup was ${a}. Save a new one so you don’t lose your records.`, nagNone: 'You have records but no backup yet. Save one so you don’t lose them.',
+  ago: (d) => (d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'),
+  setTitle: 'Settings', sName: 'Budget name', sCur: 'Currency', sStart: 'Budget starts in', sOpening: 'Money you had before your first record',
+  gTitle: 'Budget groups', gNote: 'Each group has a usual monthly amount and the categories that count against it. "Optimize budget" keeps daily needs for the days left, tops monthly needs up to their amount, and gives what is left to groups that can wait. Your usual monthly budget is the total.',
+  thMonthly: 'Monthly', thKind: 'Kind', thCats: 'Categories (comma between them)', remove: 'Remove', removeA: (n) => `Remove ${n}`, gNameA: 'Group name',
+  addGroup: 'Add a group', saveSettings: 'Save settings', gTotal: (x, c) => `Usual monthly budget: ${x} ${c}`,
+  gk_daily: 'Daily need', gk_monthly: 'Monthly need', gk_flex: 'Can wait',
+  fixTitle: 'Correct my balance', fixNote: 'If the app\'s "Money to live on" doesn\'t match what you really have, type the real amount. The difference is added as a correction record dated today; it doesn\'t count as spending.',
+  fixPh: 'What you really have', fixBtn: 'Correct it',
+  eraseTitle: 'Erase everything', eraseNote: 'Removes every record, budget and setting from this device. Save a backup first if you may want them back.',
+  fab: '+ Add', addRec: 'Add a record', recChange: 'Change a record', saveChanges: 'Save changes', save: 'Save',
+  type: 'Type', amount: 'Amount', date: 'Date', category: 'Category', note: 'Note', notePh: 'What was it?',
+  recErr: 'Enter an amount above 0 and a date.', delete: 'Delete', cancel: 'Cancel', ok: 'OK',
+  o_spent: 'Spent', o_income: 'Money received', o_lent: 'Lent to someone', o_repaid: 'Loan paid back to me', o_moved: 'Moved out (not spending)',
+  o_adjust_in: 'Balance correction (+)', o_adjust_out: 'Balance correction (−)',
+  k_spent: 'Spent', k_income: 'Money received', k_lent: 'Lent', k_repaid: 'Loan paid back', k_moved: 'Moved out (not spending)', k_adjust: 'Balance correction',
+  notInGroup: ' (not in a group)', recInfoIn: 'Raises your money to live on; it doesn’t use the budget.', recInfoOut: 'Lowers your money to live on, but doesn’t count against the budget.',
+  recHead: (g, m) => `${g}, ${m}: `, leftOf: (l, b) => `${l} left of ${b}`, overBud: (x, b) => `over by ${x} (budget ${b})`,
+  after: (x) => ` → ${x} left after this`, afterOver: (x) => ` → this puts you ${x} over. Move money from another group in Budget, or borrow from next month.`,
+  recChanged: 'Record changed.', saved: 'Saved.', recDeleted: 'Record deleted.', undo: 'Undo',
+  keepOne: 'Keep at least one group.', groupNeeds: 'Every group needs a name and an amount of 0 or more.', twoGroups: (c) => `"${c}" is in two groups. Keep it in one.`,
+  openingNum: 'The starting money must be a number.', pickStart: 'Pick the month your budget starts.', settingsSaved: 'Settings saved.',
+  typeReal: 'Type the amount you really have.', alreadyRight: 'Already right.', corrected: (x) => `Corrected by ${x}.`,
+  eraseQ: 'Erase everything?', eraseText: 'Every record, budget and setting on this device will be removed. This can’t be undone unless you have a backup.', eraseBtn: 'Erase',
+  erased: 'Erased. Your old automatic copies are still in Documents.',
+  outOfSpace: 'This device is out of space; save a backup now.', fileStopped: 'Saving to the file stopped. Tap "Auto-save to a file" again.',
+  nowSavedTo: (n) => `Every change is now saved to ${n}.`, bkShared: 'Backup ready to send or save.', bkDl: 'Backup saved to Downloads.',
+  bkFail: 'The backup wasn’t saved. Try again.', fileFail: 'The file wasn’t saved. Try again.', notBackup: 'That file isn’t a backup from this app.',
+  openQ: 'Open this backup?', openText: (n, w) => `It has ${n} record${n === 1 ? '' : 's'}${w ? ', saved ' + w : ''}. What is on this device now will be replaced by it.`,
+  openIt: 'Open it', opened: (n) => `Opened: ${n} record${n === 1 ? '' : 's'}.`, cantRead: 'That file couldn’t be read.', foundCopy: 'Found a copy saved on this phone',
+ },
+ ar: {
+  appTitle: 'ميزانية الشهر', sections: 'الأقسام', langBtn: 'English', langA: 'Switch the app to English',
+  tabHome: 'الرئيسية', tabBudget: 'الميزانية', tabRecords: 'العمليات', tabMonths: 'الشهور', tabMore: 'الإعدادات',
+  welcome: 'أهلاً بيك', welcomeNote: 'ابدأ بميزانية فاضية، أو افتح ملف نسخة احتياطية حد بعتهولك أو كنت حافظه قبل كده. كل حاجة بتفضل على الجهاز ده، ومفيش حاجة بتترفع على النت.',
+  setUp: 'ظبّط ميزانيتي', openBackup: 'افتح ملف نسخة احتياطية', saveBackup: 'احفظ نسخة احتياطية دلوقتي',
+  kBal: 'الفلوس اللي معاك', kLeft: 'فاضل الشهر ده', kOwed: 'فلوسك عند الناس', kOwedSub: 'سلف لسه مارجعتش',
+  latest: 'آخر العمليات', seeAll: 'شوف الكل',
+  monthsAt: (n) => `تكفي حوالي ${n} شهر بميزانيتك`, kLeftSub: (b, s) => `من ${b} · صرفت ${s}`,
+  hCarry: (b, u, c) => `ميزانية الشهر ده ${b}: المعتاد ${u} ناقص ${c} اتصرفوا زيادة قبل كده.`, hMonth: (b) => `ميزانية الشهر ده ${b}.`,
+  tapGroup: 'دوس على أي مجموعة عشان تشوف تفاصيلها.', hStart: (m) => `ميزانيتك بتبدأ في ${m}. تقدر تغيّرها من الإعدادات.`,
+  hEmpty: 'لسه مفيش حاجة. دوس "+ زوّد" عشان تسجل أول مصروف.',
+  barLab: (s, l, over, d) => `${s} من ${l} · ${over ? 'زيادة ' + d : 'فاضل ' + d}`, barAria: (n, s, l) => `${n}: اتصرف ${s} من ${l}`,
+  bTitle: 'ميزانيتك للشهر', bNote: 'كل شهر بيبدأ بميزانيتك المعتادة. لو صرفت أكتر من ميزانية الشهر، الزيادة بتتخصم من الشهر اللي بعده وبتتقسم على المجموعات بالتقسيم المعتاد. قلّل مجموعة عشان تزوّد غيرها، والفرق هيظهر تحت الجدول. ولو كل الفلوس اتوزعت، تزويد أي مجموعة بيستلف من الشهر الجاي.',
+  month: 'الشهر', thGroup: 'المجموعة', thBudget: 'الميزانية', thSpent: 'اتصرف', thLeft: 'فاضل',
+  optimize: 'ظبّط الميزانية تلقائي', saveBudget: 'احفظ الميزانية', resetSplit: 'رجّع التقسيم المعتاد', unsaved: 'التغييرات لسه ماتحفظتش.', bBarsT: 'المصروف في كل مجموعة',
+  yourSplit: ' · تقسيمك', budgetOf: (g) => `ميزانية ${g}`,
+  bSum1: (m, b) => `${m}: ${b} للصرف`, bSumCarry: (u, c) => ` — المعتاد ${u} ناقص ${c} اتصرفوا زيادة قبل كده.`, bSumUsual: (u) => ` — المعتاد ${u}.`,
+  bSumSpent: (s) => ` اتصرف: ${s}، `, bSumLeft: (x) => `فاضل ${x}.`, bSumOver: (x, m) => `زيادة ${x}، وهتتخصم من ${m}.`,
+  poolFree: (x) => `لسه ماتوزعش على أي مجموعة: ${x}. حطه في مجموعة، أو سيبه من غير صرف.`,
+  poolZero: 'كل ميزانية الشهر اتوزعت على المجموعات. عشان تزوّد مجموعة، قلّل غيرها.',
+  poolBorrow: (x, m, b) => `إنت بتستلف ${x} من ${m}. هيتخصم من الشهر الجاي بس لو مصروف الشهر ده عدّى ${b}.`,
+  budgetNums: 'الميزانيات لازم تكون أرقام، صفر أو أكتر.', budgetSaved: (m) => `ميزانية ${m} اتحفظت.`, budgetReset: (m) => `${m} رجع للتقسيم المعتاد.`,
+  comma: '، ',
+  optText: (o) => {
+   let x;
+   if (o.left === 0) x = `${o.month} خلص، فكل مجموعة بتاخد اللي اتصرف فيها. `;
+   else {
+    const parts = [];
+    if (o.daily) parts.push(`${o.daily.names}: محجوزلها ${o.daily.amt} للأيام اللي فاضلة (${o.left} يوم)`);
+    if (o.monthly) parts.push(`${o.monthly.names}: اتكمّلت لمبلغها المعتاد (${o.monthly.amt} زيادة)`);
+    if (o.flex) parts.push(o.cut ? `${o.flex.names}: بتاخد اللي فاضل بس` : `${o.flex.names}: فاضلة على مبلغها المعتاد`);
+    x = parts.join('؛ ') + '. ';
+   }
+   x += o.borrow ? `يعني هتستلف ${o.borrow} من ${o.next}، وده أقل مبلغ يغطي احتياجاتك. ` : 'مفيش حاجة هتتستلف من الشهر الجاي. ';
+   return x + 'راجع الأرقام، وبعدين دوس "احفظ الميزانية" عشان تثبّتها.';
+  },
+  rTitle: 'كل العمليات بالشهر', rNote: 'دوس على أي عملية عشان تعدّلها أو تمسحها.', show: 'اعرض',
+  showAll: 'كله', showSpent: 'المصاريف بس', showIn: 'فلوس دخلت', showLoans: 'سلف وتحويلات',
+  search: 'دوّر', searchPh: 'كلمة من الملاحظة أو البند', allMonths: 'كل الشهور',
+  rHead: (m, n) => `${m}: ${n} عملية`, rSpent: (x) => `اتصرف ${x}`, rGot: (x) => `دخل ${x}`, rLent: (x) => `سلّفت ${x}`,
+  rBack: (x) => `رجعلك ${x}`, rShowing: (n) => ` · ظاهر ${n}`, noRecs: 'مفيش عمليات هنا.', newest: (n) => `ظاهر أحدث ${n}. اختار شهر عشان تشوف الباقي.`,
+  mTitle: 'المصروف كل شهر', mHint: 'دوس على أي شهر عشان تشوف صرفت قد إيه وده جنب ميزانية الشهر عامل إزاي.',
+  lgSpent: 'اتصرف', lgBudget: 'ميزانية الشهر', mtTitle: 'كل شهر قصاد الميزانية',
+  mtNote: 'المصروف في كل مجموعة. ▲ معناها إن المجموعة أو الشهر عدّى الميزانية. الشهور اللي قبل بداية ميزانيتك بتتقارن بالتقسيم المعتاد. دوس على أي رقم عشان تشوف تفاصيله.',
+  chartAria: 'المصروف كل شهر، وميزانية كل شهر عليها خط متقطع. اختار شهر عشان تشوف تفاصيله.',
+  noSpend: 'لسه مفيش مصروفات متسجلة.', tip: (m, s, b) => `${m}: اتصرف ${s} من ${b}`, thMonth: 'الشهر', thTotal: 'الإجمالي',
+  soFar: 'لحد دلوقتي', mdSpent: (s, b) => `صرفت ${s} من ${b}`, overBy: (x) => `زيادة عن الميزانية ${x}`, leftIn: (x) => `فاضل ${x} من الميزانية`,
+  pctUsed: (n) => `استخدمت ${n}% من الميزانية`,
+  mdBefore: 'الشهر ده قبل ما ميزانيتك تبدأ، فبيتقارن بالميزانية المعتادة.',
+  mdCarry: (u, c) => `ميزانيته كانت المعتاد ${u} ناقص ${c} اتصرفوا زيادة قبل كده.`, mdOff: (x, m) => `الزيادة (${x}) هتتخصم من ${m}.`,
+  vsMore: (x, m) => `أكتر من ${m} بـ ${x}.`, vsLess: (x, m) => `أقل من ${m} بـ ${x}.`, mdGot: (x) => `دخلك ${x}`, mdLent: (x) => `سلّفت ${x}`,
+  mdGroups: 'حسب المجموعة (دوس على أي واحدة للتفاصيل)', seeRecs: 'شوف عمليات الشهر ده', close: 'قفل',
+  cBefore: (u) => `ده قبل بداية ميزانيتك، فبيتقارن بالمبلغ المعتاد (${u}).`,
+  cOwn: (u) => `إنت اللي قسّمت ميزانية الشهر ده بنفسك. المبلغ المعتاد ${u}.`,
+  cLower: (u) => `المبلغ المعتاد ${u}، واتقلّل عشان شهور قبله صرفت فيها زيادة عن الميزانية.`,
+  cUsual: 'ده المبلغ المعتاد للمجموعة.', cPrev: (m, s, b) => `${m}: صرفت ${s} من ${b}.`,
+  cCats: 'حسب البند', cRecs: (n) => `العمليات (${n})`, cNone: 'ماصرفتش حاجة في المجموعة دي الشهر ده.', cMore: (n) => `و${n} كمان`, noCat: '(من غير بند)',
+  bkTitle: 'النسخة الاحتياطية', exportCsv: 'صدّر العمليات (CSV)', autoStart: 'احفظ تلقائي في ملف على الكمبيوتر ده', autoCarry: (n) => 'كمّل الحفظ التلقائي في ' + n,
+  bkNote: 'ملف النسخة الاحتياطية فيه كل العمليات وميزانية كل شهر وإعداداتك. ابعته لنفسك عشان يفضل في أمان، أو اديه لحد يبدأ بمجموعاتك، أو شاركه لما تحب حد ينصحك في ميزانيتك. فتح نسخة احتياطية بيشيل اللي على الجهاز ده ويحط مكانه اللي في الملف.',
+  infoNative: (dir, name, m) => `بيتحفظ تلقائي على الموبايل ده بعد كل تغيير: الملفات ← Documents ← ${dir}. الملف "${name}" فيه كل حاجة دايماً، وفيه ملف لكل شهر (budget-${m}.json للشهر ده). لو نزّلت التطبيق من جديد، افتح واحد منهم بزرار "افتح ملف نسخة احتياطية".`,
+  infoNativeBad: 'النسخ التلقائية على الموبايل ده مش شغالة دلوقتي. احفظ نسخة احتياطية بإيدك عشان تبقى في أمان.',
+  infoFile: (n) => `كل تغيير بيتحفظ تلقائي في الملف "${n}" على الكمبيوتر ده.`,
+  infoLast: (a, n) => `آخر نسخة احتياطية ${a}${n ? ` (${n})` : ''}. في المتصفح التطبيق مايقدرش يعمل نسخة لوحده، فاحفظ واحدة كل شوية.`,
+  infoNone: 'لسه مفيش نسخة احتياطية. في المتصفح بياناتك موجودة في المتصفح ده بس، فاحفظ نسخة كل شوية.',
+  nagLast: (a) => `آخر نسخة احتياطية كانت ${a}. احفظ واحدة جديدة عشان عملياتك ماتضيعش.`, nagNone: 'عندك عمليات بس مفيش نسخة احتياطية. احفظ واحدة عشان ماتضيعش.',
+  ago: (d) => (d <= 0 ? 'النهارده' : d === 1 ? 'امبارح' : `من ${d} يوم`),
+  setTitle: 'الإعدادات', sName: 'اسم الميزانية', sCur: 'العملة', sStart: 'الميزانية بتبدأ من', sOpening: 'الفلوس اللي كانت معاك قبل أول عملية',
+  gTitle: 'مجموعات الميزانية', gNote: 'كل مجموعة ليها مبلغ شهري معتاد والبنود اللي بتتحسب عليها. "ظبّط الميزانية تلقائي" بيحجز للاحتياجات اليومية على قد الأيام الباقية، ويكمّل الاحتياجات الشهرية لمبلغها، واللي يفضل بيروح للمجموعات اللي ممكن تستنى. ميزانيتك الشهرية المعتادة هي مجموعهم.',
+  thMonthly: 'شهرياً', thKind: 'النوع', thCats: 'البنود (بينهم فاصلة)', remove: 'شيل', removeA: (n) => `شيل ${n}`, gNameA: 'اسم المجموعة',
+  addGroup: 'زوّد مجموعة', saveSettings: 'احفظ الإعدادات', gTotal: (x, c) => `الميزانية الشهرية المعتادة: ${x} ${c}`,
+  gk_daily: 'احتياج يومي', gk_monthly: 'احتياج شهري', gk_flex: 'ممكن يستنى',
+  fixTitle: 'صحّح رصيدي', fixNote: 'لو "الفلوس اللي معاك" في التطبيق مش زي اللي معاك فعلاً، اكتب المبلغ الحقيقي. الفرق هيتسجل كعملية تصحيح بتاريخ النهارده، ومش هيتحسب مصروف.',
+  fixPh: 'اللي معاك فعلاً', fixBtn: 'صحّحه',
+  eraseTitle: 'امسح كل حاجة', eraseNote: 'بيمسح كل العمليات والميزانيات والإعدادات من الجهاز ده. احفظ نسخة احتياطية الأول لو ممكن تحتاجهم تاني.',
+  fab: '+ زوّد', addRec: 'زوّد عملية', recChange: 'عدّل عملية', saveChanges: 'احفظ التعديل', save: 'احفظ',
+  type: 'النوع', amount: 'المبلغ', date: 'التاريخ', category: 'البند', note: 'ملاحظة', notePh: 'كانت إيه؟',
+  recErr: 'اكتب مبلغ أكبر من صفر واختار تاريخ.', delete: 'امسح', cancel: 'إلغاء', ok: 'تمام',
+  o_spent: 'مصروف', o_income: 'فلوس دخلت', o_lent: 'سلّفت حد', o_repaid: 'حد رجّعلي سلفة', o_moved: 'اتنقلت برّه (مش مصروف)',
+  o_adjust_in: 'تصحيح رصيد (+)', o_adjust_out: 'تصحيح رصيد (−)',
+  k_spent: 'مصروف', k_income: 'فلوس دخلت', k_lent: 'سلفة لحد', k_repaid: 'سلفة رجعت', k_moved: 'اتنقلت برّه (مش مصروف)', k_adjust: 'تصحيح رصيد',
+  notInGroup: ' (مش في أي مجموعة)', recInfoIn: 'بتزوّد الفلوس اللي معاك، ومابتاخدش من الميزانية.', recInfoOut: 'بتقلل الفلوس اللي معاك، بس مابتتحسبش على الميزانية.',
+  recHead: (g, m) => `${g}، ${m}: `, leftOf: (l, b) => `فاضل ${l} من ${b}`, overBud: (x, b) => `زيادة ${x} (الميزانية ${b})`,
+  after: (x) => ` ← هيفضل ${x} بعد دي`, afterOver: (x) => ` ← كده هتزيد ${x}. انقل فلوس من مجموعة تانية في الميزانية، أو استلف من الشهر الجاي.`,
+  recChanged: 'العملية اتعدّلت.', saved: 'اتحفظت.', recDeleted: 'العملية اتمسحت.', undo: 'رجّعها',
+  keepOne: 'لازم تفضل مجموعة واحدة على الأقل.', groupNeeds: 'كل مجموعة محتاجة اسم ومبلغ صفر أو أكتر.', twoGroups: (c) => `"${c}" موجود في مجموعتين. خليه في واحدة بس.`,
+  openingNum: 'فلوس البداية لازم تكون رقم.', pickStart: 'اختار الشهر اللي ميزانيتك بتبدأ فيه.', settingsSaved: 'الإعدادات اتحفظت.',
+  typeReal: 'اكتب المبلغ اللي معاك فعلاً.', alreadyRight: 'مظبوط أصلاً.', corrected: (x) => `اتصحّح بـ ${x}.`,
+  eraseQ: 'تمسح كل حاجة؟', eraseText: 'كل العمليات والميزانيات والإعدادات اللي على الجهاز ده هتتمسح. مش هتقدر ترجّعها إلا لو عندك نسخة احتياطية.', eraseBtn: 'امسح',
+  erased: 'اتمسح. النسخ التلقائية القديمة لسه موجودة في Documents.',
+  outOfSpace: 'المساحة على الجهاز خلصت، احفظ نسخة احتياطية دلوقتي.', fileStopped: 'الحفظ في الملف وقف. دوس "احفظ تلقائي في ملف" تاني.',
+  nowSavedTo: (n) => `كل تغيير بقى بيتحفظ في ${n}.`, bkShared: 'النسخة الاحتياطية جاهزة تبعتها أو تحفظها.', bkDl: 'النسخة الاحتياطية اتحفظت في التنزيلات.',
+  bkFail: 'النسخة الاحتياطية ماتحفظتش. جرّب تاني.', fileFail: 'الملف ماتحفظش. جرّب تاني.', notBackup: 'الملف ده مش نسخة احتياطية من التطبيق ده.',
+  openQ: 'تفتح النسخة الاحتياطية دي؟', openText: (n, w) => `فيها ${n} عملية${w ? '، محفوظة ' + w : ''}. اللي على الجهاز ده دلوقتي هيتشال ويتحط مكانه اللي فيها.`,
+  openIt: 'افتحها', opened: (n) => `اتفتحت: ${n} عملية.`, cantRead: 'ماقدرناش نقرا الملف ده.', foundCopy: 'لقينا نسخة محفوظة على الموبايل ده',
+ },
+};
+const t = (k, ...a) => { const v = T[L][k] ?? T.en[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
+function applyLang() {
+ const h = document.documentElement;
+ h.lang = L === 'ar' ? 'ar-EG' : 'en';
+ h.dir = L === 'ar' ? 'rtl' : 'ltr';
+ for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+ for (const el of document.querySelectorAll('[data-tp]')) el.placeholder = t(el.dataset.tp);
+ for (const el of document.querySelectorAll('[data-ta]')) el.setAttribute('aria-label', t(el.dataset.ta));
+ const b = $('lang');
+ b.textContent = t('langBtn'); b.lang = L === 'ar' ? 'en' : 'ar'; b.setAttribute('aria-label', t('langA'));
+}
 
 const native = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
 const plug = (n) => (native && Capacitor.registerPlugin ? Capacitor.registerPlugin(n) : null);
@@ -347,28 +592,27 @@ const inFrame = (() => { try { return window.self !== window.top; } catch (e) { 
 const touch = matchMedia('(pointer:coarse)').matches;
 
 const KINDS = {
- spent: { label: 'Spent', dir: 'out' },
- income: { label: 'Money received', dir: 'in' },
- lent: { label: 'Lent', dir: 'out' },
- repaid: { label: 'Loan paid back', dir: 'in' },
- moved: { label: 'Moved out (not spending)', dir: 'out' },
- adjust_in: { label: 'Balance correction', dir: 'in' },
- adjust_out: { label: 'Balance correction', dir: 'out' },
+ spent: { dir: 'out' }, income: { dir: 'in' }, lent: { dir: 'out' }, repaid: { dir: 'in' },
+ moved: { dir: 'out' }, adjust_in: { dir: 'in' }, adjust_out: { dir: 'out' },
 };
 const dirOf = (r) => (KINDS[r.kind] || KINDS.spent).dir;
-const GROUP_KINDS = { daily: 'Daily need', monthly: 'Monthly need', flex: 'Can wait' };
+const kindLabel = (k) => t('k_' + (String(k).startsWith('adjust') ? 'adjust' : k));
+const GROUP_KINDS = { daily: 'gk_daily', monthly: 'gk_monthly', flex: 'gk_flex' };
 
-// A starting point for anyone; every part of it can be changed in Settings.
-const DEFAULT_GROUPS = [
- { key: 'home', name: 'Home & bills', limit: 3000, kind: 'monthly', cats: ['Rent', 'Electricity & water', 'Internet', 'Household'] },
- { key: 'food', name: 'Food', limit: 2500, kind: 'daily', cats: ['Food & drinks', 'Groceries'] },
- { key: 'transport', name: 'Transport', limit: 1000, kind: 'daily', cats: ['Transportation & fuel'] },
- { key: 'health', name: 'Health', limit: 1000, kind: 'monthly', cats: ['Medical'] },
- { key: 'personal', name: 'Personal', limit: 1500, kind: 'flex', cats: ['Phone & subscriptions', 'Personal care', 'Clothes', 'Sport', 'Other'] },
- { key: 'family', name: 'Family & gifts', limit: 500, kind: 'flex', cats: ['Family & gifts', 'Donations'] },
- { key: 'surprises', name: 'Surprises', limit: 500, kind: 'flex', cats: ['Repairs', 'Unrecorded'] },
-];
-const blank = () => ({ settings: { name: '', currency: 'EGP', start: thisMonth(), opening: 0, groups: clone(DEFAULT_GROUPS) }, records: [], budgets: {}, meta: {} });
+// A starting point for anyone, in the chosen language; every part of it can be changed in Settings.
+function defaultGroups() {
+ const ar = L === 'ar';
+ return [
+  { key: 'home', name: ar ? 'البيت والفواتير' : 'Home & bills', limit: 3000, kind: 'monthly', cats: ar ? ['إيجار', 'كهربا ومية', 'إنترنت', 'مستلزمات البيت'] : ['Rent', 'Electricity & water', 'Internet', 'Household'] },
+  { key: 'food', name: ar ? 'الأكل' : 'Food', limit: 2500, kind: 'daily', cats: ar ? ['أكل وشرب', 'بقالة'] : ['Food & drinks', 'Groceries'] },
+  { key: 'transport', name: ar ? 'المواصلات' : 'Transport', limit: 1000, kind: 'daily', cats: ar ? ['مواصلات وبنزين'] : ['Transportation & fuel'] },
+  { key: 'health', name: ar ? 'الصحة' : 'Health', limit: 1000, kind: 'monthly', cats: ar ? ['علاج'] : ['Medical'] },
+  { key: 'personal', name: ar ? 'شخصي' : 'Personal', limit: 1500, kind: 'flex', cats: ar ? ['موبايل واشتراكات', 'عناية شخصية', 'هدوم', 'رياضة', 'حاجات تانية'] : ['Phone & subscriptions', 'Personal care', 'Clothes', 'Sport', 'Other'] },
+  { key: 'family', name: ar ? 'العيلة والهدايا' : 'Family & gifts', limit: 500, kind: 'flex', cats: ar ? ['العيلة والهدايا', 'صدقات'] : ['Family & gifts', 'Donations'] },
+  { key: 'surprises', name: ar ? 'مفاجآت' : 'Surprises', limit: 500, kind: 'flex', cats: ar ? ['تصليحات', 'مش متسجل'] : ['Repairs', 'Unrecorded'] },
+ ];
+}
+const blank = () => ({ settings: { name: '', currency: 'EGP', start: thisMonth(), opening: 0, groups: defaultGroups() }, records: [], budgets: {}, meta: {} });
 
 let S = blank();
 let fresh = true;
@@ -389,7 +633,7 @@ function sanitize(d) {
   settings: {
    name: String(st.name || '').slice(0, 40), currency: String(st.currency ?? 'EGP').slice(0, 8),
    start: /^\d{4}-\d{2}$/.test(st.start) ? st.start : thisMonth(), opening: Number(st.opening) || 0,
-   groups: groups.length ? groups : clone(DEFAULT_GROUPS),
+   groups: groups.length ? groups : defaultGroups(),
   },
   records: d.records.filter((r) => r && typeof r === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && Number(r.amount) > 0).map((r) => ({
    id: String(r.id || uid()), date: r.date, kind: KINDS[r.kind] ? r.kind : 'spent', amount: Number(r.amount),
@@ -484,7 +728,7 @@ function summaryFor() {
  });
  return { currency: S.settings.currency, money_to_live_on: C.balance, owed_to_me: C.owed, usual_monthly_budget: plan(), budget_starts: S.settings.start, records: S.records.length, months };
 }
-const store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('This device is out of space; save a backup now.'); } };
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast(t('outOfSpace')); } };
 let nT = null, fT = null;
 function save() {
  S.meta.updated = Date.now();
@@ -530,7 +774,7 @@ function idb(mode, fn) {
 async function fsWrite() {
  if (!fh) return;
  try { const w = await fh.createWritable(); await w.write(JSON.stringify(snapshot(), null, 1)); await w.close(); S.meta.lastBackup = Date.now(); S.meta.bkName = fh.name; S.meta.bkWhere = 'file'; store(); backupUI(); }
- catch (e) { fh = null; backupUI(); toast('Saving to the file stopped. Tap "Auto-save to a file" again.'); }
+ catch (e) { fh = null; backupUI(); toast(t('fileStopped')); }
 }
 async function fsStart() {
  try {
@@ -538,7 +782,7 @@ async function fsStart() {
   else { fh = await window.showSaveFilePicker({ suggestedName: 'budget-auto.json', types: [{ description: 'Budget backup', accept: { 'application/json': ['.json'] } }] }); }
   await idb('readwrite', (s) => s.put(fh, 'fh'));
   await fsWrite();
-  toast('Every change is now saved to ' + fh.name + '.');
+  toast(t('nowSavedTo', fh.name));
  } catch (e) { /* closed the picker */ }
 }
 
@@ -565,8 +809,8 @@ async function backupNow() {
   const where = await shareFile(name, JSON.stringify(snapshot(), null, 1), 'application/json');
   if (!where) return;
   S.meta.lastBackup = Date.now(); S.meta.bkName = name; S.meta.bkWhere = where; store(); backupUI();
-  toast(where === 'shared' ? 'Backup ready to send or save.' : 'Backup saved to Downloads.');
- } catch (e) { toast('The backup wasn’t saved. Try again.'); }
+  toast(where === 'shared' ? t('bkShared') : t('bkDl'));
+ } catch (e) { toast(t('bkFail')); }
 }
 async function exportCsv() {
  const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
@@ -574,29 +818,29 @@ async function exportCsv() {
  for (const r of [...S.records].sort((a, b) => a.date.localeCompare(b.date))) {
   lines.push([r.date, r.kind, dirOf(r), r.amount, q(r.category), q(isSpend(r) ? groupOf(r.category).name : ''), q(r.note), q(r.source)].join(','));
  }
- try { await shareFile('budget-records-' + stamp() + '.csv', '﻿' + lines.join('\n'), 'text/csv'); } catch (e) { toast('The file wasn’t saved. Try again.'); }
+ try { await shareFile('budget-records-' + stamp() + '.csv', '﻿' + lines.join('\n'), 'text/csv'); } catch (e) { toast(t('fileFail')); }
 }
 async function restore(o, title) {
  const d = o && o.app === APP && o.data ? sanitize(o.data) : null;
- if (!d) { toast('That file isn’t a backup from this app.'); return false; }
+ if (!d) { toast(t('notBackup')); return false; }
  let when = '';
- try { when = o.savedAt ? new Date(o.savedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : ''; } catch (e) {}
+ try { when = o.savedAt ? new Date(o.savedAt).toLocaleString(loc(), { dateStyle: 'medium', timeStyle: 'short' }) : ''; } catch (e) {}
  const n = d.records.length;
- if (!(await ask(title || 'Open this backup?', `It has ${n} record${n === 1 ? '' : 's'}${when ? ', saved ' + when : ''}. What is on this device now will be replaced by it.`, 'Open it'))) return false;
+ if (!(await ask(title || t('openQ'), t('openText', n, when), t('openIt')))) return false;
  const meta = S.meta;
  S = d; S.meta = Object.assign({}, meta, { autoName: meta.autoName });
  fresh = false;
  allocDirty = false; suggestion = null; bMonthSel = null; rMonthSel = null;
  save();
  fillSettings();
- toast(`Opened: ${n} record${n === 1 ? '' : 's'}.`);
+ toast(t('opened', n));
  return true;
 }
 $('bkFile').addEventListener('change', async (e) => {
  const f = e.target.files[0];
  e.target.value = '';
  if (!f) return;
- try { await restore(JSON.parse(await f.text())); } catch (err) { toast('That file couldn’t be read.'); }
+ try { await restore(JSON.parse(await f.text())); } catch (err) { toast(t('cantRead')); }
 });
 const openFile = () => $('bkFile').click();
 
@@ -610,25 +854,25 @@ function toast(msg, act, fn) {
 }
 function ask(title, text, yes) {
  return new Promise((res) => {
-  $('askT').textContent = title; $('askP').textContent = text; $('askYes').textContent = yes || 'OK';
+  $('askT').textContent = title; $('askP').textContent = text; $('askYes').textContent = yes || t('ok');
   const d = $('askDlg');
   d.onclose = () => res(d.returnValue === 'yes');
   d.returnValue = '';
   d.showModal();
  });
 }
-const ago = (t) => { if (!t) return ''; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+const ago = (x) => { if (!x) return ''; const d = Math.floor((Date.now() - x) / 864e5); return t('ago', d); };
 function backupUI() {
  let info;
- if (native) info = S.meta.autoOk ? `Saved automatically on this phone after every change: Files → Documents → ${DIR}. "${S.meta.autoName || 'budget-auto.json'}" always has everything, and there is one file for each month (budget-${thisMonth()}.json for this month). If you reinstall the app, open one of them with "Open a backup file".` : 'Automatic copies on this phone aren’t working right now. Save a backup by hand to be safe.';
- else if (fh) info = `Every change is saved automatically to the file "${fh.name}" on this computer.`;
- else info = S.meta.lastBackup ? `Last backup ${ago(S.meta.lastBackup)}${S.meta.bkName ? ` (${S.meta.bkName})` : ''}. In a browser the app can’t back up by itself, so save one now and then.` : 'No backup yet. In a browser your data lives only in this browser, so save a backup now and then.';
+ if (native) info = S.meta.autoOk ? t('infoNative', DIR, S.meta.autoName || 'budget-auto.json', thisMonth()) : t('infoNativeBad');
+ else if (fh) info = t('infoFile', fh.name);
+ else info = S.meta.lastBackup ? t('infoLast', ago(S.meta.lastBackup), S.meta.bkName) : t('infoNone');
  $('bkInfo').textContent = info;
  $('bkAuto').hidden = !fsOK || !!fh;
- $('bkAuto').textContent = pendH ? 'Carry on auto-saving to ' + pendH.name : 'Auto-save to a file on this computer';
+ $('bkAuto').textContent = pendH ? t('autoCarry', pendH.name) : t('autoStart');
  const stale = !native && !fh && S.records.length && (!S.meta.lastBackup || Date.now() - S.meta.lastBackup > 7 * 864e5);
  $('nag').hidden = !stale;
- if (stale) $('nagT').textContent = S.meta.lastBackup ? `Your last backup was ${ago(S.meta.lastBackup)}. Save a new one so you don’t lose your records.` : 'You have records but no backup yet. Save one so you don’t lose them.';
+ if (stale) $('nagT').textContent = S.meta.lastBackup ? t('nagLast', ago(S.meta.lastBackup)) : t('nagNone');
 }
 
 /* ---------------- tabs ---------------- */
@@ -649,8 +893,8 @@ document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click'
 /* ---------------- rendering ---------------- */
 function renderAll() {
  compute();
- $('title').textContent = S.settings.name || 'Monthly Budget';
- document.title = S.settings.name || 'Monthly Budget';
+ $('title').textContent = S.settings.name || t('appTitle');
+ document.title = S.settings.name || t('appTitle');
  $('hdrMonth').textContent = monthLong(thisMonth());
  $('welcome').hidden = !(fresh && !S.records.length);
  backupUI();
@@ -660,14 +904,23 @@ function renderAll() {
  if (tab === 'months') renderMonths();
 }
 
-function bars(el, rows) {
+// A spent-against-budget bar; the part over the budget is red.
+function track(spent, limit, label) {
+ const over = spent > limit, max = Math.max(limit, spent) || 1;
+ return `<div class="track" role="img" aria-label="${esc(label)}"><i style="width:${(Math.min(spent, limit) / max) * 100}%"></i>${over ? `<i class="over" style="width:${((spent - limit) / max) * 100}%;margin-inline-start:2px"></i>` : ''}</div>`;
+}
+const tapKeys = (el, fn) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+function bars(el, rows, onTap) {
  el.replaceChildren(...rows.map((r) => {
   const div = document.createElement('div');
   div.className = 'gbar';
   const over = r.spent > r.limit;
-  const max = Math.max(r.limit, r.spent) || 1;
-  div.innerHTML = `<div class="lab"><span>${esc(r.name)}</span><span class="${over ? 'over' : ''}">${fmt(r.spent)} of ${fmt(r.limit)} · ${over ? 'over by ' + fmt(r.spent - r.limit) : fmt(r.limit - r.spent) + ' left'}</span></div>
-  <div class="track" role="img" aria-label="${esc(r.name)}: ${fmt(r.spent)} spent of ${fmt(r.limit)}"><i style="width:${(Math.min(r.spent, r.limit) / max) * 100}%"></i>${over ? `<i class="over" style="width:${((r.spent - r.limit) / max) * 100}%;margin-left:2px"></i>` : ''}</div>`;
+  div.innerHTML = `<div class="lab"><span dir="auto">${esc(r.name)}</span><span class="${over ? 'over' : ''}">${esc(t('barLab', fmt(r.spent), fmt(r.limit), over, fmt(Math.abs(r.spent - r.limit))))}</span></div>
+  ${track(r.spent, r.limit, t('barAria', r.name, fmt(r.spent), fmt(r.limit)))}`;
+  if (onTap) {
+   div.classList.add('tap'); div.tabIndex = 0; div.setAttribute('role', 'button');
+   div.addEventListener('click', () => onTap(r)); tapKeys(div, () => onTap(r));
+  }
   return div;
  }));
 }
@@ -675,14 +928,14 @@ function bars(el, rows) {
 function recordLi(r) {
  const li = document.createElement('li');
  const isIn = dirOf(r) === 'in';
- const what = r.note || r.category || KINDS[r.kind].label;
- const sub = [r.kind === 'spent' ? r.category : KINDS[r.kind].label, r.kind === 'spent' && r.category ? groupOf(r.category).name : ''].filter(Boolean);
+ const what = r.note || r.category || kindLabel(r.kind);
+ const sub = [r.kind === 'spent' ? r.category : kindLabel(r.kind), r.kind === 'spent' && r.category ? groupOf(r.category).name : ''].filter(Boolean);
  if (sub.length === 2 && sub[0] === what) sub.shift();
  li.innerHTML = `<span class="d">${esc(dayShort(r.date))}</span><span class="w"><b dir="auto">${esc(what)}</b><small dir="auto">${esc([...new Set(sub)].join(' · '))}</small></span><span class="a ${isIn ? 'in' : ''}">${isIn ? '+' : '−'}${fmt(r.amount)}</span>`;
  li.tabIndex = 0;
  li.setAttribute('role', 'button');
  li.addEventListener('click', () => openRecord(r));
- li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecord(r); } });
+ tapKeys(li, () => openRecord(r));
  return li;
 }
 const sorted = (rs) => [...rs].sort((a, b) => b.date.localeCompare(a.date) || String(b.created).localeCompare(String(a.created)));
@@ -692,23 +945,23 @@ function renderHome() {
  const p = planMonth(m);
  $('kBal').textContent = fmt(C.balance);
  $('kBal').className = C.balance < 0 ? 'bad' : '';
- $('kBalSub').textContent = S.settings.currency + (plan() ? ` · about ${fmt(Math.max(0, C.balance) / plan()).replace(/(\.\d).*/, '$1')} months at your budget` : '');
+ $('kBalSub').textContent = S.settings.currency + (plan() ? ' · ' + t('monthsAt', fmt(Math.max(0, C.balance) / plan()).replace(/(\.\d).*/, '$1')) : '');
  const budget = p ? p.budget : plan();
  const spent = p ? p.spent : 0;
  $('kLeft').textContent = fmt(budget - spent);
  $('kLeft').className = budget - spent < 0 ? 'bad' : '';
- $('kLeftSub').textContent = `of ${fmt(budget)} · ${fmt(spent)} spent`;
+ $('kLeftSub').textContent = t('kLeftSub', fmt(budget), fmt(spent));
  $('kOwed').textContent = fmt(C.owed);
  $('hMonthT').textContent = monthLong(m);
  if (p) {
-  $('hMonthN').textContent = p.carry_in > 0 ? `This month’s budget is ${money(p.budget)}: the usual ${fmt(plan())} minus ${fmt(Math.min(p.carry_in, plan()))} overspent before.` : `This month’s budget is ${money(p.budget)}.`;
-  bars($('hBars'), p.groups.map((g) => ({ name: g.name, spent: g.spent, limit: groupBudgetNow(m, g) })));
+  $('hMonthN').textContent = (p.carry_in > 0 ? t('hCarry', money(p.budget), fmt(plan()), fmt(Math.min(p.carry_in, plan()))) : t('hMonth', money(p.budget))) + ' ' + t('tapGroup');
+  bars($('hBars'), p.groups.map((g) => ({ key: g.key, name: g.name, spent: g.spent, limit: groupBudgetNow(m, g) })), (r) => openCell(m, r.key));
  } else {
-  $('hMonthN').textContent = `Your budget starts in ${monthLong(S.settings.start)}. Change it in Backup → Settings.`;
+  $('hMonthN').textContent = t('hStart', monthLong(S.settings.start));
   $('hBars').replaceChildren();
  }
  const recent = sorted(S.records).slice(0, 6);
- $('hRecent').replaceChildren(...(recent.length ? recent.map(recordLi) : [Object.assign(document.createElement('li'), { className: 'empty', textContent: 'Nothing yet. Tap + Add to record your first expense.' })]));
+ $('hRecent').replaceChildren(...(recent.length ? recent.map(recordLi) : [Object.assign(document.createElement('li'), { className: 'empty', textContent: t('hEmpty') })]));
 }
 
 /* ---- budget tab ---- */
@@ -728,18 +981,18 @@ function groupBudgetNow(m, g) {
 function renderBudget() {
  const sel = $('bMonth');
  const m = bMonth();
- sel.replaceChildren(...C.planMonths.map((p) => new Option(monthLong(p.month) + (p.own ? ' · your split' : ''), p.month)));
+ sel.replaceChildren(...C.planMonths.map((p) => new Option(monthLong(p.month) + (p.own ? t('yourSplit') : ''), p.month)));
  if (m) sel.value = m;
  const p = planMonth(m);
  if (!p) { $('bSum').textContent = ''; return; }
- let t = `${monthLong(m)}: ${money(p.budget)} to spend`;
- t += p.carry_in > 0 ? ` — the usual ${fmt(plan())} minus ${fmt(Math.min(p.carry_in, plan()))} overspent before.` : ` — the usual ${fmt(plan())}.`;
- t += ` Spent: ${fmt(p.spent)}, ` + (p.left >= 0 ? `${fmt(p.left)} left.` : `over by ${fmt(-p.left)}, which comes off ${monthLong(nextMonth(m))}.`);
- $('bSum').textContent = t;
+ let x = t('bSum1', monthLong(m), money(p.budget));
+ x += p.carry_in > 0 ? t('bSumCarry', fmt(plan()), fmt(Math.min(p.carry_in, plan()))) : t('bSumUsual', fmt(plan()));
+ x += t('bSumSpent', fmt(p.spent)) + (p.left >= 0 ? t('bSumLeft', fmt(p.left)) : t('bSumOver', fmt(-p.left), monthLong(nextMonth(m))));
+ $('bSum').textContent = x;
  $('bSum').className = p.left < 0 ? 'bad' : '';
  const keep = allocDirty ? typed() : null;
  const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
- $('bRows').innerHTML = p.groups.map((g) => `<tr><td>${esc(g.name)}</td><td class="num"><input data-key="${esc(g.key)}" inputmode="decimal" aria-label="${esc(g.name)} budget" value="${esc(keep && Number.isFinite(keep[g.key]) ? keep[g.key] : g.budget)}"></td><td class="num">${fmt(g.spent)}</td><td class="num" data-left="${esc(g.key)}"></td></tr>`).join('');
+ $('bRows').innerHTML = p.groups.map((g) => `<tr><td>${esc(g.name)}</td><td class="num"><input data-key="${esc(g.key)}" inputmode="decimal" aria-label="${esc(t('budgetOf', g.name))}" value="${esc(keep && Number.isFinite(keep[g.key]) ? keep[g.key] : g.budget)}"></td><td class="num">${fmt(g.spent)}</td><td class="num" data-left="${esc(g.key)}"></td></tr>`).join('');
  if (focused) { const i = $('bRows').querySelector(`input[data-key="${CSS.escape(focused)}"]`); if (i) { i.focus(); const v = i.value; i.value = ''; i.value = v; } }
  updateAlloc();
 }
@@ -757,9 +1010,9 @@ function updateAlloc() {
  const pool = Math.round((p.budget - given) * 100) / 100;
  const el = $('bPool');
  el.className = 'pool';
- if (pool > 0) el.textContent = `Not given to any group yet: ${money(pool)}. Add it to a group, or leave it unspent.`;
- else if (pool === 0) el.textContent = 'All of this month’s budget is given to groups. To raise one group, lower another.';
- else { el.textContent = `You’re borrowing ${money(-pool)} from ${monthLong(nextMonth(m))}. It comes off next month only if this month’s spending goes above ${fmt(p.budget)}.`; el.className = 'pool warn'; }
+ if (pool > 0) el.textContent = t('poolFree', money(pool));
+ else if (pool === 0) el.textContent = t('poolZero');
+ else { el.textContent = t('poolBorrow', money(-pool), monthLong(nextMonth(m)), fmt(p.budget)); el.className = 'pool warn'; }
  $('bUnsaved').hidden = !allocDirty;
  const o = $('bOpt');
  if (suggestion && suggestion.month === m) { o.hidden = false; o.textContent = suggestion.text; o.className = 'opt' + (suggestion.borrow > 0 ? ' warn' : ''); } else o.hidden = true;
@@ -770,20 +1023,20 @@ $('allocForm').addEventListener('input', () => { allocDirty = true; updateAlloc(
 $('allocForm').addEventListener('submit', (e) => {
  e.preventDefault();
  const m = bMonth();
- const t = typed();
- if (Object.values(t).some((v) => !Number.isFinite(v) || v < 0)) { toast('Budgets must be numbers, 0 or more.'); return; }
+ const tv = typed();
+ if (Object.values(tv).some((v) => !Number.isFinite(v) || v < 0)) { toast(t('budgetNums')); return; }
  S.budgets[m] = {};
- for (const g of G()) S.budgets[m][g.key] = Math.round((t[g.key] || 0) * 100) / 100;
+ for (const g of G()) S.budgets[m][g.key] = Math.round((tv[g.key] || 0) * 100) / 100;
  allocDirty = false; suggestion = null;
  save();
- toast('Budget for ' + monthLong(m) + ' saved.');
+ toast(t('budgetSaved', monthLong(m)));
 });
 $('bReset').addEventListener('click', () => {
  const m = bMonth();
  delete S.budgets[m];
  allocDirty = false; suggestion = null;
  save();
- toast(monthLong(m) + ' is back to the usual split.');
+ toast(t('budgetReset', monthLong(m)));
 });
 
 // Optimize: keep what is spent; daily needs keep their usual pace for the days left; monthly needs are
@@ -818,19 +1071,14 @@ function optimize(m) {
   for (const g of flex) { const give = floor10(need[g.key] * scale); alloc[g.key] += give; rest -= give; }
   if (rest > 0) { const extra = usualSplit(rest); groups.forEach((g, i) => { alloc[g.key] += extra[i]; }); }
  }
- const names = (list) => list.map((g) => g.name).join(', ');
- let text;
- if (left === 0) text = `${monthLong(m)} is over, so each group gets what it spent. `;
- else {
-  const daily = must.filter((g) => g.kind === 'daily'), monthly = must.filter((g) => g.kind === 'monthly');
-  const parts = [];
-  if (daily.length) parts.push(`${names(daily)} keep${daily.length === 1 ? 's' : ''} ${fmt(daily.reduce((s, g) => s + need[g.key], 0))} for the ${left} day${left === 1 ? '' : 's'} left`);
-  if (monthly.length) parts.push(`${names(monthly)} ${monthly.length === 1 ? 'is' : 'are'} topped up to the usual amount (${fmt(monthly.reduce((s, g) => s + need[g.key], 0))} more)`);
-  if (flex.length) parts.push(cut ? `${names(flex)} get only what is left` : `${names(flex)} keep their usual amount`);
-  text = parts.join('; ') + '. ';
- }
- text += borrow > 0 ? `That means borrowing ${money(borrow)} from ${monthLong(nextMonth(m))}, the least that still covers your needs. ` : 'Nothing is borrowed from next month. ';
- text += 'Check the numbers, then tap Save budget to keep them.';
+ const names = (list) => list.map((g) => g.name).join(t('comma'));
+ const daily = must.filter((g) => g.kind === 'daily'), monthly = must.filter((g) => g.kind === 'monthly');
+ const text = t('optText', {
+  month: monthLong(m), next: monthLong(nextMonth(m)), left, cut, borrow: borrow > 0 ? money(borrow) : '',
+  daily: daily.length ? { names: names(daily), n: daily.length, amt: fmt(daily.reduce((s, g) => s + need[g.key], 0)) } : null,
+  monthly: monthly.length ? { names: names(monthly), n: monthly.length, amt: fmt(monthly.reduce((s, g) => s + need[g.key], 0)) } : null,
+  flex: flex.length ? { names: names(flex) } : null,
+ });
  return { month: m, alloc, borrow, text };
 }
 $('bOptimize').addEventListener('click', () => {
@@ -851,21 +1099,21 @@ function renderRecords() {
  const m = rMonthSel && ms.includes(rMonthSel) ? rMonthSel : ms[0];
  const counts = new Map();
  for (const r of S.records) counts.set(monthOf(r), (counts.get(monthOf(r)) || 0) + 1);
- $('rMonth').replaceChildren(new Option('All months', 'all'), ...ms.map((x) => new Option(`${monthLong(x)} (${counts.get(x) || 0})`, x)));
+ $('rMonth').replaceChildren(new Option(t('allMonths'), 'all'), ...ms.map((x) => new Option(`${monthLong(x)} (${counts.get(x) || 0})`, x)));
  $('rMonth').value = rMonthSel === 'all' ? 'all' : m;
  const kind = $('rKind').value;
  const q = digits($('rQ').value).trim().toLowerCase();
  const inMonth = S.records.filter((r) => rMonthSel === 'all' || monthOf(r) === m);
- const rows = sorted(inMonth.filter((r) => (kind === 'all' || recKind(r) === kind) && (!q || (r.note + ' ' + r.category + ' ' + KINDS[r.kind].label).toLowerCase().includes(q))));
- const parts = [`${rMonthSel === 'all' ? 'All months' : monthLong(m)}: ${inMonth.length} record${inMonth.length === 1 ? '' : 's'}`, `spent ${fmt(sum(inMonth.filter(isSpend)))}`];
- const got = sum(inMonth.filter((r) => r.kind === 'income')); if (got) parts.push(`received ${fmt(got)}`);
- const lent = sum(inMonth.filter((r) => r.kind === 'lent')); if (lent) parts.push(`lent ${fmt(lent)}`);
- const back = sum(inMonth.filter((r) => r.kind === 'repaid')); if (back) parts.push(`paid back to you ${fmt(back)}`);
- $('rSum').textContent = parts.join(' · ') + (rows.length !== inMonth.length ? ` · showing ${rows.length}` : '');
+ const rows = sorted(inMonth.filter((r) => (kind === 'all' || recKind(r) === kind) && (!q || (r.note + ' ' + r.category + ' ' + kindLabel(r.kind)).toLowerCase().includes(q))));
+ const parts = [t('rHead', rMonthSel === 'all' ? t('allMonths') : monthLong(m), inMonth.length), t('rSpent', fmt(sum(inMonth.filter(isSpend))))];
+ const got = sum(inMonth.filter((r) => r.kind === 'income')); if (got) parts.push(t('rGot', fmt(got)));
+ const lent = sum(inMonth.filter((r) => r.kind === 'lent')); if (lent) parts.push(t('rLent', fmt(lent)));
+ const back = sum(inMonth.filter((r) => r.kind === 'repaid')); if (back) parts.push(t('rBack', fmt(back)));
+ $('rSum').textContent = parts.join(' · ') + (rows.length !== inMonth.length ? t('rShowing', rows.length) : '');
  const LIMIT = 400;
  const items = rows.slice(0, LIMIT).map(recordLi);
- if (!rows.length) items.push(Object.assign(document.createElement('li'), { className: 'empty', textContent: 'No records here.' }));
- if (rows.length > LIMIT) items.push(Object.assign(document.createElement('li'), { className: 'empty', textContent: `Showing the newest ${LIMIT}. Pick a month to see the rest.` }));
+ if (!rows.length) items.push(Object.assign(document.createElement('li'), { className: 'empty', textContent: t('noRecs') }));
+ if (rows.length > LIMIT) items.push(Object.assign(document.createElement('li'), { className: 'empty', textContent: t('newest', LIMIT) }));
  $('rList').replaceChildren(...items);
 }
 $('rMonth').addEventListener('change', (e) => { rMonthSel = e.target.value; renderRecords(); });
@@ -873,37 +1121,140 @@ $('rKind').addEventListener('change', renderRecords);
 $('rQ').addEventListener('input', renderRecords);
 
 /* ---- months tab ---- */
+// The chart and the table share one picked month; tapping a bar shows that month below the chart,
+// and tapping a number in the table shows that group in that month.
+let mSel = null;
+const spentIn = (m) => G().reduce((s, g) => s + (C.spentBy.get(m + '|' + g.key) || 0), 0);
+const prevMonth = (m) => { const [y, mo] = m.split('-').map(Number); return new Date(Date.UTC(y, mo - 2, 1)).toISOString().slice(0, 7); };
+const pctOf = (spent, budget) => (budget > 0 ? Math.round((spent / budget) * 100) : null);
+// "Spent X of Y", then over or left and how much of the budget is used.
+function verdict(spent, budget) {
+ const diff = spent - budget, over = diff > 0, pct = pctOf(spent, budget);
+ return `<p class="bigline${over ? ' bad' : ''}">${esc(t('mdSpent', fmt(spent), money(budget)))}</p>
+ <p class="${over ? 'bad' : 'good'}">${esc(over ? t('overBy', money(diff)) : t('leftIn', money(-diff)))}${pct !== null ? ' · ' + esc(t('pctUsed', pct)) : ''}</p>
+ ${track(spent, budget, t('mdSpent', fmt(spent), fmt(budget)))}`;
+}
 function renderMonths() {
- const ms = C.allMonths.filter((m) => m <= thisMonth());
- const data = ms.map((m) => ({ m, spent: G().reduce((s, g) => s + (C.spentBy.get(m + '|' + g.key) || 0), 0), budget: monthBudget(m) }));
+ const data = C.allMonths.filter((m) => m <= thisMonth()).map((m) => ({ m, spent: spentIn(m), budget: monthBudget(m) }));
+ const ms = data.map((d) => d.m);
+ if (!ms.includes(mSel)) mSel = ms.length ? ms[ms.length - 1] : null;
  const el = $('mChart');
- if (!data.length) { el.innerHTML = '<p class="empty">No spending recorded yet.</p>'; }
+ if (!data.length) el.innerHTML = `<p class="empty">${esc(t('noSpend'))}</p>`;
  else {
-  const W = Math.max(280, el.clientWidth || 600), H = 240, mb = 22, mt = 18, ml = 44;
+  const avail = el.clientWidth || 600, H = 240, mb = 22, mt = 18, ml = 44;
+  // Each month keeps a column wide enough to tap; with many months the chart scrolls sideways.
+  const bw = Math.max(34, (avail - ml) / data.length);
+  const W = Math.max(280, Math.floor(ml + bw * data.length));
   const max = Math.max(...data.map((d) => Math.max(d.spent, d.budget))) * 1.1 || 1;
   const y = (v) => H - mb - ((H - mb - mt) * v) / max;
-  const bw = (W - ml) / data.length;
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round((max * f) / 1000) * 1000).filter((v, i, a) => a.indexOf(v) === i);
   const short = (v) => (v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + 'K' : String(v));
-  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bars of spending for each month, with each month's budget marked by a dashed line.">`;
-  for (const t of ticks) svg += `<line x1="${ml}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${ml - 6}" y="${y(t)}" dy="0.32em" text-anchor="end">${short(t)}</text>`;
-  const every = bw < 26 ? 2 : 1;
+  let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(t('chartAria'))}">`;
+  for (const v of ticks) svg += `<line x1="${ml}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${ml - 6}" y="${y(v)}" dy="0.32em" text-anchor="end">${short(v)}</text>`;
+  const every = Math.ceil((L === 'ar' ? 50 : 28) / bw), si = ms.indexOf(mSel);
+  // Month names, counted back from the latest month so it always has one; the picked month always
+  // shows its name, and the names next to it make room.
+  const named = (i) => i === si || ((data.length - 1 - i) % every === 0 && Math.abs(i - si) >= every);
   data.forEach((d, i) => {
-   const x = ml + i * bw + bw * 0.15, w = bw * 0.7;
-   const over = d.spent > d.budget;
-   svg += `<g><title>${esc(monthLong(d.m))}: spent ${fmt(d.spent)} of ${fmt(d.budget)}</title><rect x="${x}" y="${y(d.spent)}" width="${w}" height="${Math.max(0, y(0) - y(d.spent))}" rx="3" fill="${over ? 'var(--bad)' : 'var(--bar)'}"/>`;
-   svg += `<line x1="${x - 2}" x2="${x + w + 2}" y1="${y(d.budget)}" y2="${y(d.budget)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/></g>`;
-   if (i % every === 0) svg += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${esc(monthShort(d.m))}</text>`;
+   const cx = ml + i * bw, x = cx + bw * 0.15, w = bw * 0.7;
+   const over = d.spent > d.budget, sel = d.m === mSel;
+   const tip = t('tip', monthLong(d.m), fmt(d.spent), fmt(d.budget));
+   svg += `<g class="col${sel ? ' sel' : ''}" data-m="${d.m}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="${esc(tip)}"><title>${esc(tip)}</title>`;
+   svg += `<rect class="hit" x="${cx + 1}" y="${mt - 16}" width="${bw - 2}" height="${H - mb - mt + 16}" rx="6"/>`;
+   svg += `<rect x="${x}" y="${y(d.spent)}" width="${w}" height="${Math.max(0, y(0) - y(d.spent))}" rx="3" fill="${over ? 'var(--bad)' : 'var(--bar)'}"/>`;
+   svg += `<line x1="${x - 2}" x2="${x + w + 2}" y1="${y(d.budget)}" y2="${y(d.budget)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`;
    if (bw >= 34) svg += `<text x="${x + w / 2}" y="${y(Math.max(d.spent, d.budget)) - 5}" text-anchor="middle">${short(Math.round(d.spent / 100) * 100)}</text>`;
+   svg += '</g>';
+   if (named(i)) svg += `<text class="${sel ? 'sel' : ''}" x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${esc(monthShort(d.m))}</text>`;
   });
   el.innerHTML = svg + '</svg>';
+  // Keep the picked month in view when the chart is wider than the screen.
+  const sx = ml + ms.indexOf(mSel) * bw;
+  if (W > avail && (sx < el.scrollLeft + ml || sx + bw > el.scrollLeft + avail)) el.scrollLeft = Math.max(0, sx - avail / 2 + bw / 2);
  }
- const th = `<tr><th>Month</th>${G().map((g) => `<th class="num">${esc(g.name)}</th>`).join('')}<th class="num">Total</th></tr>`;
+ renderMonthDetail(data);
+ const th = `<tr><th>${esc(t('thMonth'))}</th>${G().map((g) => `<th class="num" dir="auto">${esc(g.name)}</th>`).join('')}<th class="num">${esc(t('thTotal'))}</th></tr>`;
  $('mTable').tHead.innerHTML = th;
  $('mTable').tBodies[0].innerHTML = [...data].reverse().map((d) => {
-  const cells = G().map((g) => { const v = C.spentBy.get(d.m + '|' + g.key) || 0; const lim = groupLimit(d.m, g); return `<td class="num${v > lim ? ' bad' : ''}">${fmt(v)}${v > lim ? ' ▲' : ''}</td>`; }).join('');
-  return `<tr><td style="white-space:nowrap">${esc(monthShort(d.m))} ${d.m.slice(0, 4)}</td>${cells}<td class="num${d.spent > d.budget ? ' bad' : ''}">${fmt(d.spent)}${d.spent > d.budget ? ' ▲' : ''}</td></tr>`;
- }).join('') || `<tr><td colspan="${G().length + 2}" class="mu">No spending recorded yet.</td></tr>`;
+  const cells = G().map((g) => {
+   const v = C.spentBy.get(d.m + '|' + g.key) || 0, lim = groupLimit(d.m, g);
+   return `<td class="num${v > lim ? ' bad' : ''}" data-m="${d.m}" data-g="${esc(g.key)}" tabindex="0" role="button" aria-label="${esc(g.name + ' · ' + t('tip', monthLong(d.m), fmt(v), fmt(lim)))}">${fmt(v)}${v > lim ? ' ▲' : ''}</td>`;
+  }).join('');
+  const over = d.spent > d.budget;
+  return `<tr class="${d.m === mSel ? 'sel' : ''}"><td style="white-space:nowrap" data-m="${d.m}" tabindex="0" role="button">${esc(monthShort(d.m))} ${d.m.slice(0, 4)}</td>${cells}<td class="num${over ? ' bad' : ''}" data-m="${d.m}" tabindex="0" role="button" aria-label="${esc(t('tip', monthLong(d.m), fmt(d.spent), fmt(d.budget)))}">${fmt(d.spent)}${over ? ' ▲' : ''}</td></tr>`;
+ }).join('') || `<tr><td colspan="${G().length + 2}" class="mu">${esc(t('noSpend'))}</td></tr>`;
+}
+function renderMonthDetail(data) {
+ const box = $('mDetail');
+ const i = data.findIndex((x) => x.m === mSel);
+ box.hidden = i < 0;
+ if (i < 0) { box.replaceChildren(); return; }
+ const d = data[i], m = d.m, p = planMonth(m), diff = d.spent - d.budget;
+ const notes = [];
+ if (!p) notes.push(t('mdBefore'));
+ else if (p.carry_in > 0) notes.push(t('mdCarry', fmt(plan()), fmt(Math.min(p.carry_in, plan()))));
+ if (p && diff > 0) notes.push(t('mdOff', money(diff), monthLong(nextMonth(m))));
+ const prev = data[i - 1];
+ if (prev && Math.round(d.spent - prev.spent)) notes.push(t(d.spent > prev.spent ? 'vsMore' : 'vsLess', money(Math.abs(d.spent - prev.spent)), monthLong(prev.m)));
+ const rs = S.records.filter((r) => monthOf(r) === m);
+ const got = sum(rs.filter((r) => r.kind === 'income')), lent = sum(rs.filter((r) => r.kind === 'lent'));
+ const extra = [got ? t('mdGot', fmt(got)) : '', lent ? t('mdLent', fmt(lent)) : ''].filter(Boolean).join(' · ');
+ box.innerHTML = `<h3>${esc(monthLong(m))}${m === thisMonth() ? ' · ' + esc(t('soFar')) : ''}</h3>
+ ${verdict(d.spent, d.budget)}
+ ${notes.map((n) => `<p class="subline">${esc(n)}</p>`).join('')}${extra ? `<p class="subline">${esc(extra)}</p>` : ''}
+ <h3 style="margin:16px 0 0">${esc(t('mdGroups'))}</h3><div id="mdBars"></div>
+ <div class="row" style="margin-top:10px"><button type="button" id="mdRecs">${esc(t('seeRecs'))}</button></div>`;
+ bars($('mdBars'), G().map((g) => ({ key: g.key, name: g.name, spent: C.spentBy.get(m + '|' + g.key) || 0, limit: groupLimit(m, g) })), (r) => openCell(m, r.key));
+ $('mdRecs').onclick = () => showRecords(m);
+}
+function showRecords(m) {
+ rMonthSel = m; $('rKind').value = 'all'; $('rQ').value = '';
+ go('records');
+}
+// One group in one month: its budget and where that number comes from, what was spent, and on what.
+function openCell(m, key) {
+ const g = G().find((x) => x.key === key);
+ if (!g) return;
+ const p = planMonth(m), budget = groupLimit(m, g), spent = C.spentBy.get(m + '|' + key) || 0;
+ const rs = sorted(S.records.filter((r) => isSpend(r) && monthOf(r) === m && groupOf(r.category).key === key));
+ const byCat = new Map();
+ for (const r of rs) byCat.set(r.category, (byCat.get(r.category) || 0) + r.amount);
+ const cats = [...byCat].sort((a, b) => b[1] - a[1]);
+ const src = !p ? t('cBefore', money(g.limit)) : p.own ? t('cOwn', money(g.limit)) : budget < g.limit ? t('cLower', money(g.limit)) : t('cUsual');
+ const pm = prevMonth(m);
+ const prevLine = C.allMonths.includes(pm) ? t('cPrev', monthLong(pm), fmt(C.spentBy.get(pm + '|' + key) || 0), fmt(groupLimit(pm, g))) : '';
+ $('cellT').textContent = g.name;
+ $('cellM').textContent = monthLong(m) + (m === thisMonth() ? ' · ' + t('soFar') : '');
+ $('cellB').innerHTML = `${verdict(spent, budget)}<p class="subline">${esc(src)}</p>${prevLine ? `<p class="subline">${esc(prevLine)}</p>` : ''}
+ ${cats.length ? `<h3>${esc(t('cCats'))}</h3><table class="cats-t"><tbody>${cats.map(([c, v]) => `<tr><td dir="auto">${esc(c || t('noCat'))}</td><td class="num">${fmt(v)}</td><td class="num mu">${spent ? Math.round((v / spent) * 100) : 0}%</td></tr>`).join('')}</tbody></table>
+ <h3>${esc(t('cRecs', rs.length))}</h3><ul class="list" id="cellList"></ul>` : `<p class="empty">${esc(t('cNone'))}</p>`}`;
+ const ul = $('cellList');
+ if (ul) {
+  const LIM = 30;
+  ul.replaceChildren(...rs.slice(0, LIM).map(recordLi));
+  if (rs.length > LIM) ul.append(Object.assign(document.createElement('li'), { className: 'empty', textContent: t('cMore', rs.length - LIM) }));
+  // Opening a record closes this box first, so the record form is on top and the totals redraw after a change.
+  ul.addEventListener('click', () => $('cellDlg').close(), true);
+  ul.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') $('cellDlg').close(); }, true);
+ }
+ $('cellRecs').onclick = () => { $('cellDlg').close(); showRecords(m); };
+ const dlg = $('cellDlg');
+ if (!dlg.open) dlg.showModal();
+ dlg.querySelector('form').scrollTop = 0; dlg.scrollTop = 0;
+}
+function tapMonths(e) {
+ const c = e.target.closest('[data-m]');
+ if (!c) return;
+ if (c.dataset.g) { openCell(c.dataset.m, c.dataset.g); return; }
+ const fromTable = !!c.closest('#mTable');
+ mSel = c.dataset.m;
+ renderMonths();
+ if (fromTable) $('mChart').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+ else if (e.type === 'keydown') { const f = $('mChart').querySelector(`[data-m="${mSel}"]`); if (f) f.focus(); }
+}
+for (const id of ['mChart', 'mTable']) {
+ $(id).addEventListener('click', tapMonths);
+ $(id).addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-m]')) { e.preventDefault(); tapMonths(e); } });
 }
 let rzT;
 addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (tab === 'months') renderMonths(); }, 200); });
@@ -918,7 +1269,7 @@ function fillCats(selected) {
   return og;
  }));
  const all = G().flatMap((g) => g.cats);
- if (selected && !all.includes(selected)) sel.append(new Option(selected + ' (not in a group)', selected));
+ if (selected && !all.includes(selected)) sel.append(new Option(selected + t('notInGroup'), selected));
  if (selected) sel.value = selected;
 }
 function openRecord(r) {
@@ -929,8 +1280,8 @@ function openRecord(r) {
  f.amount.value = r ? String(r.amount) : '';
  f.date.value = r ? r.date : today();
  f.note.value = r ? r.note : '';
- $('recT').textContent = r ? 'Change a record' : 'Add a record';
- $('recSave').textContent = r ? 'Save changes' : 'Save';
+ $('recT').textContent = r ? t('recChange') : t('addRec');
+ $('recSave').textContent = r ? t('saveChanges') : t('save');
  $('recDel').hidden = !r;
  $('recErr').hidden = true;
  syncRec();
@@ -944,7 +1295,7 @@ function syncRec() {
  const el = $('recLeft');
  el.className = 'left';
  if (!spent) {
-  el.textContent = KINDS[f.kind.value].dir === 'in' ? 'Raises your money to live on; it doesn’t use the budget.' : 'Lowers your money to live on, but doesn’t count against the budget.';
+  el.textContent = KINDS[f.kind.value].dir === 'in' ? t('recInfoIn') : t('recInfoOut');
   return;
  }
  const g = groupOf(f.category.value);
@@ -958,9 +1309,9 @@ function syncRec() {
  if (editing && editing.kind === 'spent' && monthOf(editing) === m && groupOf(editing.category).key === g.key) spentNow -= editing.amount;
  const left = limit - spentNow;
  const amt = toNum(f.amount.value) > 0 ? toNum(f.amount.value) : 0;
- let t = `${g.name}, ${monthLong(m)}: ` + (left >= 0 ? `${fmt(left)} left of ${fmt(limit)}` : `over by ${fmt(-left)} (budget ${fmt(limit)})`);
- if (amt) t += left - amt >= 0 ? ` → ${fmt(left - amt)} left after this` : ` → this puts you ${fmt(amt - left)} over. Move money from another group in Budget, or borrow from next month.`;
- el.textContent = t;
+ let x = t('recHead', g.name, monthLong(m)) + (left >= 0 ? t('leftOf', fmt(left), fmt(limit)) : t('overBud', fmt(-left), fmt(limit)));
+ if (amt) x += left - amt >= 0 ? t('after', fmt(left - amt)) : t('afterOver', fmt(amt - left));
+ el.textContent = x;
  if ((amt ? left - amt : left) < 0) el.className = 'left bad';
 }
 ['kind', 'category', 'date', 'amount'].forEach((n) => $('recForm').elements[n].addEventListener(n === 'amount' ? 'input' : 'change', syncRec));
@@ -978,7 +1329,7 @@ $('recForm').addEventListener('submit', (e) => {
  $('recDlg').close();
  fresh = false;
  save();
- toast(was ? 'Record changed.' : 'Saved.');
+ toast(was ? t('recChanged') : t('saved'));
 });
 $('recDel').addEventListener('click', async () => {
  const r = editing;
@@ -988,7 +1339,7 @@ $('recDel').addEventListener('click', async () => {
  if (i < 0) return;
  S.records.splice(i, 1);
  save();
- toast('Record deleted.', 'Undo', () => { S.records.splice(i, 0, r); save(); });
+ toast(t('recDeleted'), t('undo'), () => { S.records.splice(i, 0, r); save(); });
 });
 $('fab').addEventListener('click', () => openRecord(null));
 
@@ -996,13 +1347,25 @@ $('fab').addEventListener('click', () => openRecord(null));
 function groupRow(g) {
  const tr = document.createElement('tr');
  tr.dataset.key = g.key;
- tr.innerHTML = `<td data-l="Group"><input name="gname" maxlength="40" dir="auto" value="${esc(g.name)}" aria-label="Group name"></td>
- <td class="num" data-l="Monthly"><input name="glimit" class="amt" inputmode="decimal" value="${esc(g.limit)}" aria-label="Monthly amount"></td>
- <td data-l="Kind"><select name="gkind" aria-label="Kind">${Object.entries(GROUP_KINDS).map(([k, v]) => `<option value="${k}"${g.kind === k ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
- <td class="cats" data-l="Categories (comma between them)"><input name="gcats" dir="auto" value="${esc(g.cats.join(', '))}" aria-label="Categories"></td>
- <td class="rm"><button type="button" class="link" aria-label="Remove ${esc(g.name)}">Remove</button></td>`;
+ tr.innerHTML = `<td><input name="gname" maxlength="40" dir="auto" value="${esc(g.name)}"></td>
+ <td class="num"><input name="glimit" class="amt" inputmode="decimal" value="${esc(g.limit)}"></td>
+ <td><select name="gkind">${Object.keys(GROUP_KINDS).map((k) => `<option value="${k}"${g.kind === k ? ' selected' : ''}></option>`).join('')}</select></td>
+ <td class="cats"><input name="gcats" dir="auto" value="${esc(g.cats.join(', '))}"></td>
+ <td class="rm"><button type="button" class="link"></button></td>`;
  tr.querySelector('button').addEventListener('click', () => { tr.remove(); gTotal(); });
+ labelRow(tr);
  return tr;
+}
+// The words in a group row, so they can follow a change of language without losing what was typed.
+function labelRow(tr) {
+ const [a, b, c, d, e] = tr.cells;
+ const name = a.querySelector('input').value;
+ a.dataset.l = t('thGroup'); a.querySelector('input').setAttribute('aria-label', t('gNameA'));
+ b.dataset.l = t('thMonthly'); b.querySelector('input').setAttribute('aria-label', t('thMonthly'));
+ c.dataset.l = t('thKind'); c.querySelector('select').setAttribute('aria-label', t('thKind'));
+ for (const o of c.querySelector('select').options) o.textContent = t(GROUP_KINDS[o.value]);
+ d.dataset.l = t('thCats'); d.querySelector('input').setAttribute('aria-label', t('thCats'));
+ const btn = e.querySelector('button'); btn.textContent = t('remove'); btn.setAttribute('aria-label', t('removeA', name));
 }
 function fillSettings() {
  const f = $('setForm').elements;
@@ -1011,8 +1374,8 @@ function fillSettings() {
  gTotal();
 }
 function gTotal() {
- const t = [...$('gRows').querySelectorAll('input[name="glimit"]')].reduce((s, i) => s + (toNum(i.value) || 0), 0);
- $('gTotal').textContent = `Usual monthly budget: ${fmt(t)} ${$('setForm').elements.currency.value}`;
+ const x = [...$('gRows').querySelectorAll('input[name="glimit"]')].reduce((s, i) => s + (toNum(i.value) || 0), 0);
+ $('gTotal').textContent = t('gTotal', fmt(x), $('setForm').elements.currency.value);
 }
 $('setForm').addEventListener('input', gTotal);
 $('gAdd').addEventListener('click', () => { $('gRows').append(groupRow({ key: uid(), name: '', limit: 0, kind: 'flex', cats: [] })); $('gRows').lastElementChild.querySelector('input').focus(); });
@@ -1023,33 +1386,33 @@ $('setForm').addEventListener('submit', (e) => {
   key: tr.dataset.key, name: tr.querySelector('[name=gname]').value.trim(), limit: toNum(tr.querySelector('[name=glimit]').value),
   kind: tr.querySelector('[name=gkind]').value, cats: tr.querySelector('[name=gcats]').value.split(/[,،\n]/).map((c) => c.trim()).filter(Boolean),
  }));
- if (!groups.length) { toast('Keep at least one group.'); return; }
- if (groups.some((g) => !g.name || !(g.limit >= 0))) { toast('Every group needs a name and an amount of 0 or more.'); return; }
+ if (!groups.length) { toast(t('keepOne')); return; }
+ if (groups.some((g) => !g.name || !(g.limit >= 0))) { toast(t('groupNeeds')); return; }
  const seen = new Map();
- for (const g of groups) for (const c of g.cats) { if (seen.has(c) && seen.get(c) !== g.name) { toast(`"${c}" is in two groups. Keep it in one.`); return; } seen.set(c, g.name); }
+ for (const g of groups) for (const c of g.cats) { if (seen.has(c) && seen.get(c) !== g.name) { toast(t('twoGroups', c)); return; } seen.set(c, g.name); }
  const opening = f.opening.value.trim() === '' ? 0 : toNum(f.opening.value);
- if (!Number.isFinite(opening)) { toast('The starting money must be a number.'); return; }
- if (!/^\d{4}-\d{2}$/.test(f.start.value)) { toast('Pick the month your budget starts.'); return; }
+ if (!Number.isFinite(opening)) { toast(t('openingNum')); return; }
+ if (!/^\d{4}-\d{2}$/.test(f.start.value)) { toast(t('pickStart')); return; }
  S.settings = { name: f.name.value.trim(), currency: f.currency.value.trim(), start: f.start.value, opening, groups };
  allocDirty = false; suggestion = null;
  fresh = false;
  save();
  fillSettings();
- toast('Settings saved.');
+ toast(t('settingsSaved'));
 });
 $('fixForm').addEventListener('submit', (e) => {
  e.preventDefault();
  const real = toNum(e.target.elements.real.value);
- if (!Number.isFinite(real)) { toast('Type the amount you really have.'); return; }
+ if (!Number.isFinite(real)) { toast(t('typeReal')); return; }
  const diff = Math.round((real - C.balance) * 100) / 100;
- if (!diff) { toast('Already right.'); return; }
- S.records.push({ id: uid(), date: today(), kind: diff > 0 ? 'adjust_in' : 'adjust_out', amount: Math.abs(diff), category: '', note: 'Balance correction', source: 'app', created: new Date().toISOString() });
+ if (!diff) { toast(t('alreadyRight')); return; }
+ S.records.push({ id: uid(), date: today(), kind: diff > 0 ? 'adjust_in' : 'adjust_out', amount: Math.abs(diff), category: '', note: t('k_adjust'), source: 'app', created: new Date().toISOString() });
  e.target.reset();
  save();
- toast(`Corrected by ${diff > 0 ? '+' : '−'}${fmt(Math.abs(diff))}.`);
+ toast(t('corrected', (diff > 0 ? '+' : '−') + fmt(Math.abs(diff))));
 });
 $('erase').addEventListener('click', async () => {
- if (!(await ask('Erase everything?', 'Every record, budget and setting on this device will be removed. This can’t be undone unless you have a backup.', 'Erase'))) return;
+ if (!(await ask(t('eraseQ'), t('eraseText'), t('eraseBtn')))) return;
  const meta = S.meta;
  S = blank();
  S.meta = { autoName: 'budget-auto-' + today() + '-' + Math.random().toString(36).slice(2, 6) + '.json', lastBackup: meta.lastBackup };
@@ -1057,7 +1420,7 @@ $('erase').addEventListener('click', async () => {
  store();
  fillSettings();
  renderAll();
- toast('Erased. Your old automatic copies are still in Documents.');
+ toast(t('erased'));
 });
 
 /* ---------------- buttons ---------------- */
@@ -1069,7 +1432,17 @@ $('wSetup').addEventListener('click', () => { go('more'); $('setForm').scrollInt
 $('bkCsv').addEventListener('click', exportCsv);
 $('bkAuto').addEventListener('click', fsStart);
 
+$('lang').addEventListener('click', () => {
+ L = L === 'ar' ? 'en' : 'ar';
+ try { localStorage.setItem(LKEY, L); } catch (e) {}
+ applyLang();
+ for (const tr of $('gRows').rows) labelRow(tr);
+ gTotal();
+ renderAll();
+});
+
 /* ---------------- start ---------------- */
+applyLang();
 fillSettings();
 renderAll();
 if (fsOK) idb('readonly', (s) => s.get('fh')).then(async (h) => {
@@ -1084,7 +1457,7 @@ if (native) setTimeout(async () => {
    const r = await FS.readFile({ path: DIR + '/budget-auto.json', directory: 'DOCUMENTS', encoding: 'utf8' });
    const o = JSON.parse(r.data);
    if (o && o.data && Array.isArray(o.data.records) && o.data.records.length) {
-    if (await restore(o, 'Found a copy saved on this phone')) return;
+    if (await restore(o, t('foundCopy'))) return;
     S.meta.autoName = 'budget-auto-' + today() + '.json'; // declined: keep the old file, save to a new one
     store();
    }
