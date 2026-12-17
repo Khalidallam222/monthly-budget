@@ -50,7 +50,7 @@ header.top span{color:var(--mu);font-size:14px}
 .bad{color:var(--bad)}.good{color:var(--good)}.warn{color:var(--warn)}.mu{color:var(--mu)}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
 label.f > input,label.f > select,label.f > textarea{color:var(--ink)}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;position:relative}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px}
 td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -88,6 +88,20 @@ th.num,td.num{text-align:right}
 .groups-ed td{padding:6px 4px}
 .groups-ed input,.groups-ed select{min-height:40px;padding:6px 8px}
 .groups-ed .amt{width:100px;text-align:right}
+.groups-ed .cats input{min-width:220px}
+.groups-ed select{min-width:150px}
+@media (max-width:699px){
+ .groups-ed,.groups-ed tbody{display:block}
+ .groups-ed thead{display:none}
+ .groups-ed tr{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .groups-ed tr:first-child{border-top:1px solid var(--line)}
+ .groups-ed td{display:block;padding:0;border:0;text-align:left}
+ .groups-ed td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+ .groups-ed input,.groups-ed select,.groups-ed .amt,.groups-ed .cats input{width:100%;min-width:0;min-height:44px}
+ .groups-ed .cats{grid-column:1/-1;order:1}
+ .groups-ed .rm{align-self:end;text-align:right}
+ .groups-ed .rm button{min-height:44px}
+}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:5}
 nav.tabs button{flex:1;flex-direction:column;gap:0;background:none;border:0;min-height:54px;padding:4px 2px;font-size:12px;font-weight:600;color:var(--mu);border-radius:10px}
 nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -982,11 +996,11 @@ $('fab').addEventListener('click', () => openRecord(null));
 function groupRow(g) {
  const tr = document.createElement('tr');
  tr.dataset.key = g.key;
- tr.innerHTML = `<td><input name="gname" maxlength="40" dir="auto" value="${esc(g.name)}" aria-label="Group name"></td>
- <td class="num"><input name="glimit" class="amt" inputmode="decimal" value="${esc(g.limit)}" aria-label="Monthly amount"></td>
- <td><select name="gkind" aria-label="Kind">${Object.entries(GROUP_KINDS).map(([k, v]) => `<option value="${k}"${g.kind === k ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
- <td><input name="gcats" dir="auto" value="${esc(g.cats.join(', '))}" aria-label="Categories" style="min-width:220px"></td>
- <td><button type="button" class="link" aria-label="Remove ${esc(g.name)}">Remove</button></td>`;
+ tr.innerHTML = `<td data-l="Group"><input name="gname" maxlength="40" dir="auto" value="${esc(g.name)}" aria-label="Group name"></td>
+ <td class="num" data-l="Monthly"><input name="glimit" class="amt" inputmode="decimal" value="${esc(g.limit)}" aria-label="Monthly amount"></td>
+ <td data-l="Kind"><select name="gkind" aria-label="Kind">${Object.entries(GROUP_KINDS).map(([k, v]) => `<option value="${k}"${g.kind === k ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
+ <td class="cats" data-l="Categories (comma between them)"><input name="gcats" dir="auto" value="${esc(g.cats.join(', '))}" aria-label="Categories"></td>
+ <td class="rm"><button type="button" class="link" aria-label="Remove ${esc(g.name)}">Remove</button></td>`;
  tr.querySelector('button').addEventListener('click', () => { tr.remove(); gTotal(); });
  return tr;
 }
