@@ -363,7 +363,7 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const digits = (s) => String(s ?? '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const toNum = (s) => { const v = parseFloat(digits(s).replace(/٫/g, '.').replace(/[,،\s]/g, '')); return Number.isFinite(v) ? v : NaN; };
 const nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
-const fmt = (v) => nf.format(Math.round(v * 100) / 100);
+const fmt = (v) => nf.format(Math.round(v * 100) / 100 + 0); // + 0 turns -0 into 0
 const money = (v) => fmt(v) + ' ' + (S.settings.currency || '');
 const today = () => new Date().toLocaleDateString('en-CA');
 const thisMonth = () => today().slice(0, 7);
@@ -437,7 +437,8 @@ const T = {
   cBefore: (u) => `Before your budget started, so it is compared with the usual amount (${u}).`,
   cOwn: (u) => `You set this month’s split yourself. The usual amount is ${u}.`,
   cLower: (u) => `The usual amount is ${u}; it was lowered because earlier months went over the budget.`,
-  cUsual: 'This is the group’s usual amount.', cPrev: (m, s, b) => `${m}: spent ${s} of ${b}.`,
+  cUsual: 'This is the group’s usual amount.', cRound: (u) => `The usual amount is ${u}; a month’s budget is split in steps of 10, so this is close to it.`,
+  cUnsaved: 'This includes changes on the Budget tab that aren’t saved yet.', cPrev: (m, s, b) => `${m}: spent ${s} of ${b}.`,
   cCats: 'By category', cRecs: (n) => `Records (${n})`, cNone: 'Nothing spent in this group this month.', cMore: (n) => `and ${n} more`, noCat: '(no category)',
   bkTitle: 'Backup', exportCsv: 'Export records (CSV)', autoStart: 'Auto-save to a file on this computer', autoCarry: (n) => 'Carry on auto-saving to ' + n,
   bkNote: 'A backup file holds every record, every month\'s budget and your settings. Send it to yourself to keep it safe, give it to someone to start from your groups, or share it when you want advice on your budget. Opening a backup replaces what is on this device.',
@@ -532,7 +533,8 @@ const T = {
   cBefore: (u) => `ده قبل بداية ميزانيتك، فبيتقارن بالمبلغ المعتاد (${u}).`,
   cOwn: (u) => `إنت اللي قسّمت ميزانية الشهر ده بنفسك. المبلغ المعتاد ${u}.`,
   cLower: (u) => `المبلغ المعتاد ${u}، واتقلّل عشان شهور قبله صرفت فيها زيادة عن الميزانية.`,
-  cUsual: 'ده المبلغ المعتاد للمجموعة.', cPrev: (m, s, b) => `${m}: صرفت ${s} من ${b}.`,
+  cUsual: 'ده المبلغ المعتاد للمجموعة.', cRound: (u) => `المبلغ المعتاد ${u}؛ ميزانية الشهر بتتقسم بالعشرات، فده قريب منه.`,
+  cUnsaved: 'ده فيه تغييرات في صفحة الميزانية لسه ماتحفظتش.', cPrev: (m, s, b) => `${m}: صرفت ${s} من ${b}.`,
   cCats: 'حسب البند', cRecs: (n) => `العمليات (${n})`, cNone: 'ماصرفتش حاجة في المجموعة دي الشهر ده.', cMore: (n) => `و${n} كمان`, noCat: '(من غير بند)',
   bkTitle: 'النسخة الاحتياطية', exportCsv: 'صدّر العمليات (CSV)', autoStart: 'احفظ تلقائي في ملف على الكمبيوتر ده', autoCarry: (n) => 'كمّل الحفظ التلقائي في ' + n,
   bkNote: 'ملف النسخة الاحتياطية فيه كل العمليات وميزانية كل شهر وإعداداتك. ابعته لنفسك عشان يفضل في أمان، أو اديه لحد يبدأ بمجموعاتك، أو شاركه لما تحب حد ينصحك في ميزانيتك. فتح نسخة احتياطية بيشيل اللي على الجهاز ده ويحط مكانه اللي في الملف.',
@@ -955,7 +957,7 @@ function renderHome() {
  $('hMonthT').textContent = monthLong(m);
  if (p) {
   $('hMonthN').textContent = (p.carry_in > 0 ? t('hCarry', money(p.budget), fmt(plan()), fmt(Math.min(p.carry_in, plan()))) : t('hMonth', money(p.budget))) + ' ' + t('tapGroup');
-  bars($('hBars'), p.groups.map((g) => ({ key: g.key, name: g.name, spent: g.spent, limit: groupBudgetNow(m, g) })), (r) => openCell(m, r.key));
+  bars($('hBars'), p.groups.map((g) => ({ key: g.key, name: g.name, spent: g.spent, limit: groupBudgetNow(m, g) })), (r) => openCell(m, r.key, r.limit));
  } else {
   $('hMonthN').textContent = t('hStart', monthLong(S.settings.start));
   $('hBars').replaceChildren();
@@ -1093,7 +1095,7 @@ $('bOptimize').addEventListener('click', () => {
 /* ---- records tab ---- */
 let rMonthSel = null;
 const recKind = (r) => (r.kind === 'spent' ? 'spent' : r.kind === 'income' || r.kind === 'adjust_in' ? 'in' : 'loans');
-function rMonths() { return [...new Set([...S.records.map(monthOf), thisMonth()])].sort().reverse(); }
+function rMonths() { return [...new Set([...S.records.map(monthOf), thisMonth(), ...(/^\d{4}-\d{2}$/.test(rMonthSel || '') ? [rMonthSel] : [])])].sort().reverse(); }
 function renderRecords() {
  const ms = rMonths();
  const m = rMonthSel && ms.includes(rMonthSel) ? rMonthSel : ms[0];
@@ -1212,15 +1214,21 @@ function showRecords(m) {
  go('records');
 }
 // One group in one month: its budget and where that number comes from, what was spent, and on what.
-function openCell(m, key) {
+// shown: the budget the tapped bar showed, when it may include unsaved changes on the Budget tab.
+function openCell(m, key, shown) {
  const g = G().find((x) => x.key === key);
  if (!g) return;
- const p = planMonth(m), budget = groupLimit(m, g), spent = C.spentBy.get(m + '|' + key) || 0;
+ const saved = groupLimit(m, g), budget = Number.isFinite(shown) ? shown : saved;
+ const p = planMonth(m), spent = C.spentBy.get(m + '|' + key) || 0;
  const rs = sorted(S.records.filter((r) => isSpend(r) && monthOf(r) === m && groupOf(r.category).key === key));
  const byCat = new Map();
  for (const r of rs) byCat.set(r.category, (byCat.get(r.category) || 0) + r.amount);
  const cats = [...byCat].sort((a, b) => b[1] - a[1]);
- const src = !p ? t('cBefore', money(g.limit)) : p.own ? t('cOwn', money(g.limit)) : budget < g.limit ? t('cLower', money(g.limit)) : t('cUsual');
+ const src = budget !== saved ? t('cUnsaved')
+  : !p ? t('cBefore', money(g.limit))
+  : p.own ? t('cOwn', money(g.limit))
+  : p.carry_in > 0 && budget < g.limit ? t('cLower', money(g.limit))
+  : budget === g.limit ? t('cUsual') : t('cRound', money(g.limit));
  const pm = prevMonth(m);
  const prevLine = C.allMonths.includes(pm) ? t('cPrev', monthLong(pm), fmt(C.spentBy.get(pm + '|' + key) || 0), fmt(groupLimit(pm, g))) : '';
  $('cellT').textContent = g.name;
@@ -1234,8 +1242,9 @@ function openCell(m, key) {
   ul.replaceChildren(...rs.slice(0, LIM).map(recordLi));
   if (rs.length > LIM) ul.append(Object.assign(document.createElement('li'), { className: 'empty', textContent: t('cMore', rs.length - LIM) }));
   // Opening a record closes this box first, so the record form is on top and the totals redraw after a change.
-  ul.addEventListener('click', () => $('cellDlg').close(), true);
-  ul.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') $('cellDlg').close(); }, true);
+  const onRec = (e) => !!e.target.closest('li[role=button]');
+  ul.addEventListener('click', (e) => { if (onRec(e)) $('cellDlg').close(); }, true);
+  ul.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && onRec(e)) $('cellDlg').close(); }, true);
  }
  $('cellRecs').onclick = () => { $('cellDlg').close(); showRecords(m); };
  const dlg = $('cellDlg');
@@ -1250,7 +1259,7 @@ function tapMonths(e) {
  mSel = c.dataset.m;
  renderMonths();
  if (fromTable) $('mChart').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
- else if (e.type === 'keydown') { const f = $('mChart').querySelector(`[data-m="${mSel}"]`); if (f) f.focus(); }
+ if (e.type === 'keydown') { const f = $('mChart').querySelector(`[data-m="${mSel}"]`); if (f) f.focus({ preventScroll: fromTable }); }
 }
 for (const id of ['mChart', 'mTable']) {
  $(id).addEventListener('click', tapMonths);
@@ -1406,7 +1415,7 @@ $('fixForm').addEventListener('submit', (e) => {
  if (!Number.isFinite(real)) { toast(t('typeReal')); return; }
  const diff = Math.round((real - C.balance) * 100) / 100;
  if (!diff) { toast(t('alreadyRight')); return; }
- S.records.push({ id: uid(), date: today(), kind: diff > 0 ? 'adjust_in' : 'adjust_out', amount: Math.abs(diff), category: '', note: t('k_adjust'), source: 'app', created: new Date().toISOString() });
+ S.records.push({ id: uid(), date: today(), kind: diff > 0 ? 'adjust_in' : 'adjust_out', amount: Math.abs(diff), category: '', note: '', source: 'app', created: new Date().toISOString() });
  e.target.reset();
  save();
  toast(t('corrected', (diff > 0 ? '+' : '−') + fmt(Math.abs(diff))));
@@ -1437,6 +1446,7 @@ $('lang').addEventListener('click', () => {
  try { localStorage.setItem(LKEY, L); } catch (e) {}
  applyLang();
  for (const tr of $('gRows').rows) labelRow(tr);
+ if (suggestion) { const o = optimize(suggestion.month); if (o) suggestion.text = o.text; }
  gTotal();
  renderAll();
 });
