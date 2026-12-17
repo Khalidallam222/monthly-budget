@@ -1,0 +1,19 @@
+{
+  "name": "monthly-budget-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Android (Capacitor) wrapper for the Monthly Budget page in the repo root.",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "sync": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "com.monthlybudget.app",
+  "appName": "Monthly Budget",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
